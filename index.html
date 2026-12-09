@@ -1,0 +1,2394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surgical Pathology Report Editor</title>
+
+<style>
+:root {
+    --primary: #402653;
+    --secondary: #6b5080;
+    --light: #f4f0f7;
+    --border: #d9d2df;
+    --text: #29252e;
+    --muted: #706a75;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f4f6;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 25px;
+}
+
+header h1 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+header p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+.container {
+    max-width: 1450px;
+    margin: 22px auto;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.section-heading {
+    color: var(--primary);
+    font-size: 17px;
+    margin: 0 0 16px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.field {
+    margin-bottom: 13px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #c9c3ce;
+    border-radius: 5px;
+    padding: 10px;
+    font: inherit;
+    color: var(--text);
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #c6afd7;
+    border-color: var(--secondary);
+}
+
+textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+textarea.large {
+    min-height: 160px;
+}
+
+button {
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button:hover {
+    opacity: 0.88;
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.secondary-btn {
+    background: var(--light);
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+.danger-btn {
+    background: #fbecec;
+    color: #a32929;
+    border: 1px solid #efcccc;
+}
+
+.button-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.synoptic-box {
+    background: #faf8fc;
+    border: 1px dashed #a994b9;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.synoptic-box p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ======Synoptic menu======*/
+
+.synoptic-form-container {
+    margin-top: 15px;
+    padding: 18px;
+    background: #faf8fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.synoptic-form-container[hidden] {
+    display: none;
+}
+
+.synoptic-form-container h3 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+.synoptic-group {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.synoptic-group h4 {
+    color: var(--primary);
+    margin: 0 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--border);
+}
+
+.synoptic-field {
+    margin-bottom: 13px;
+}
+
+.synoptic-field label {
+    font-weight: 600;
+}
+
+.synoptic-field small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.synoptic-field input,
+.synoptic-field select,
+.synoptic-field textarea {
+    margin-top: 5px;
+}
+
+.synoptic-form-container input[type="checkbox"],
+.synoptic-form-container input[type="radio"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+.synoptic-option {
+    display: block;
+    font-weight: normal;
+    margin: 7px 0;
+}
+
+.protocol-version {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+
+
+/* MICROSCOPE SECTION HEADER */
+.microscopic-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.microscopic-header .section-heading {
+    flex: 1;
+    margin-bottom: 12px;
+}
+
+.synoptic-button {
+    margin-bottom: 12px;
+    white-space: nowrap;
+}
+
+/* ORGAN SELECTION */
+.synoptic-menu {
+    background: #faf8fc;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    max-width: 400px;
+}
+
+.synoptic-menu[hidden] {
+    display: none;
+}
+
+/*  modified EDITABLE MICROSCOPIC AREA */
+.microscopic-editor {
+    width: 100%;
+    min-height: 230px;
+    border: 1px solid #c9c3ce;
+    border-radius: 5px;
+    padding: 14px;
+    background: white;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.microscopic-editor:focus {
+    outline: 2px solid #c6afd7;
+    border-color: var(--secondary);
+}
+
+.microscopic-editor:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+    pointer-events: none;
+}
+
+.synoptic-heading {
+    display: block;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+.synoptic-template-content {
+    margin-bottom: 12px;
+}
+/*  modified EDITABLE MICROSCOPIC AREA */
+
+
+
+
+.report-view-panel[hidden] {
+    display: none !important;
+}
+
+.preview {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 28px;
+    min-height: 400px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+    font-family: "Times New Roman", serif;
+    font-size: 14px;
+}
+
+.report-view-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.small-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.status {
+    color: #27633b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 15px;
+}
+
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .preview {
+        padding: 16px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header, footer, .editor-column > .panel:not(.report-view-panel),
+    .report-view-toolbar, #status {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .editor-column {
+        display: block;
+    }
+
+    .report-view-panel,
+    .report-view-panel .panel {
+        display: block !important;
+        border: none;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .preview {
+        border: none;
+        padding: 0;
+        min-height: 0;
+        font-size: 12pt;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Surgical Pathology Report Editor</h1>
+    <p>Frontend prototype | Histopathology reporting workspace</p>
+</header>
+
+<div class="container">
+
+<!-- LEFT: REPORT EDITOR -->
+<main class="editor-column">
+
+    <!-- PATIENT INFORMATION -->
+    <section class="panel">
+        <h2 class="section-heading">1. Patient Information</h2>
+
+        <div class="form-grid">
+            <div class="field">
+                <label for="patientName">Patient name</label>
+                <input id="patientName" placeholder="Patient full name">
+            </div>
+
+            <div class="field">
+                <label for="patientId">Patient / Hospital ID</label>
+                <input id="patientId" placeholder="Patient ID">
+            </div>
+
+            <div class="field">
+                <label for="age">Age</label>
+                <input id="age" placeholder="Age">
+            </div>
+
+            <div class="field">
+                <label for="sex">Sex</label>
+                <select id="sex">
+                    <option value="">Select</option>
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="specimenNumber">Specimen / Accession number</label>
+                <input id="specimenNumber" placeholder="e.g. SP-2026-001">
+            </div>
+
+            <div class="field">
+                <label for="reportDate">Report date</label>
+                <input id="reportDate" type="date">
+            </div>
+
+            <div class="field">
+                <label for="requestingDoctor">Requesting clinician</label>
+                <input id="requestingDoctor" placeholder="Clinician name">
+            </div>
+
+            <div class="field">
+                <label for="institution">Institution / Hospital</label>
+                <input id="institution" placeholder="Hospital name">
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIMEN INFORMATION -->
+    <section class="panel">
+        <h2 class="section-heading">2. Specimen Information</h2>
+
+        <div class="field">
+            <label for="clinicalInformation">Clinical information</label>
+            <textarea id="clinicalInformation"
+                placeholder="Relevant clinical history, imaging, laboratory findings, and clinical impression..."></textarea>
+        </div>
+
+        <div class="field">
+            <label for="specimenType">Specimen / Procedure</label>
+            <input id="specimenType"
+                placeholder="e.g. Right breast, mastectomy">
+        </div>
+    </section>
+
+    <!-- GROSS DESCRIPTION -->
+    <section class="panel">
+        <h2 class="section-heading">3. Gross Description</h2>
+
+        <div class="field">
+            <label for="grossDescription">Gross findings</label>
+            <textarea id="grossDescription" class="large"
+                placeholder="Describe specimen dimensions, orientation, external surface, cut surface, tumor size, distance from margins, lymph nodes, and submitted sections..."></textarea>
+        </div>
+
+        
+    </section>
+
+
+<!-- MICROSCOPIC DESCRIPTION + OPTIONAL SYNOPTIC REPORT -->
+<section class="panel">
+
+    <div class="microscopic-header">
+        <h2 class="section-heading">4. Microscopic Description</h2>
+
+        <button type="button"
+                class="primary-btn synoptic-button"
+                onclick="toggleSynopticMenu()">
+            + Synoptic Report
+        </button>
+    </div>
+
+    <!-- ORGAN SELECTION MENU -->
+    
+<div id="synopticMenu" class="synoptic-menu" hidden>
+
+    <label for="synopticOrgan">Select CAP protocol</label>
+
+    <select id="synopticOrgan" onchange="selectSynoptic()">
+        <option value="">Select an organ</option>
+        <option value="Breast">Breast</option>
+        <option value="Colon/Rectum">Colon/Rectum</option>
+        <option value="Thyroid">Thyroid</option>
+    </select>
+
+</div>
+
+<div id="synopticFormContainer" class="synoptic-form-container" hidden>
+    <div id="synopticFormContent"></div>
+
+    <div class="button-row">
+        <button type="button" class="primary-btn"
+                onclick="insertSynopticReport()">
+            Insert into Microscopic Description
+        </button>
+
+        <button type="button" class="secondary-btn"
+                onclick="closeSynopticForm()">
+            Cancel
+        </button>
+    </div>
+</div>
+
+
+    <!-- SINGLE EDITABLE MICROSCOPIC AREA -->
+    <div
+        id="microscopicDescription"
+        class="microscopic-editor"
+        contenteditable="true"
+        role="textbox"
+        aria-multiline="true"
+        data-placeholder="Enter your microscopic description here..."
+    ></div>
+
+    <p class="small-note">
+        The synoptic report is optional. If selected, its content will
+        be inserted into this same microscopic description area.
+    </p>
+
+</section>
+
+
+    <!-- FINAL DIAGNOSIS -->
+    <section class="panel">
+        <h2 class="section-heading">6. Final Diagnosis</h2>
+
+        <div class="field">
+            <label for="finalDiagnosis">Pathologic diagnosis</label>
+            <textarea id="finalDiagnosis" class="large"
+                placeholder="Enter the final diagnosis. Include specimen/site, procedure, histologic type, grade, and other relevant diagnostic findings..."></textarea>
+        </div>
+
+        <div class="field">
+            <label for="comments">Comments / Notes</label>
+            <textarea id="comments"
+                placeholder="Additional diagnostic comments, differential considerations, or recommendations..."></textarea>
+        </div>
+
+        
+    </section>
+
+    <!-- ACTIONS -->
+    <section class="panel">
+        <h2 class="section-heading">7. Report Actions</h2>
+
+        <div class="button-row">
+            <button type="button" class="primary-btn" onclick="saveDraft()">
+                Save draft
+            </button>
+
+            <button type="button" class="secondary-btn" onclick="loadDraft()">
+                Load saved draft
+            </button>
+
+            <button type="button" class="secondary-btn" onclick="copyReport()">
+                Copy complete report
+            </button>
+
+            <button type="button" class="secondary-btn" onclick="viewReport()">
+                View report
+            </button>
+
+            <button type="button" class="secondary-btn" onclick="printReport()">
+                Print report
+            </button>
+        </div>
+
+        <div id="status" class="status"></div>
+    </section>
+
+    <!-- REPORT VIEW: OPENS ONLY WHEN REQUESTED -->
+    <section id="reportViewPanel" class="panel report-view-panel" hidden>
+        <div class="report-view-toolbar">
+            <h2 class="section-heading" style="margin:0; flex:1;">Report View</h2>
+            <div class="button-row" style="margin:0;">
+                <button type="button" class="primary-btn" onclick="printReport()">
+                    Print
+                </button>
+                <button type="button" class="secondary-btn" onclick="closeReportView()">
+                    Close report view
+                </button>
+            </div>
+        </div>
+
+        <div id="reportPreview" class="preview"></div>
+    </section>
+
+</main>
+</div>
+
+<footer>
+    Surgical Pathology Report Editor – Frontend prototype
+</footer>
+
+<script>
+
+// 1. LIST OF FIELDS USED IN THE REPORT
+
+const fieldIds = [
+    "patientName",
+    "patientId",
+    "age",
+    "sex",
+    "specimenNumber",
+    "reportDate",
+    "requestingDoctor",
+    "institution",
+    "clinicalInformation",
+    "specimenType",
+    "grossDescription",
+    "finalDiagnosis",
+    "comments"
+];
+
+
+//optional synoptic menu
+
+function toggleSynopticMenu() {
+    const menu = document.getElementById("synopticMenu");
+
+    menu.hidden = !menu.hidden;
+}
+
+
+let activeSynopticOrgan = "";
+
+
+function selectSynoptic() {
+
+    const organ = document.getElementById("synopticOrgan").value;
+
+    if (!organ) return;
+
+    activeSynopticOrgan = organ;
+
+    document.getElementById("synopticMenu").hidden = true;
+
+    const container =
+        document.getElementById("synopticFormContainer");
+
+    const content =
+        document.getElementById("synopticFormContent");
+
+    container.hidden = false;
+
+    if (organ === "Breast") {
+        content.innerHTML = breastSynopticForm();
+    }
+
+    else if (organ === "Colon/Rectum") {
+        content.innerHTML = colonSynopticForm();
+    }
+
+    else if (organ === "Thyroid") {
+        content.innerHTML = thyroidSynopticForm();
+    }
+
+    updatePreview();
+}
+
+
+// 2. GET THE VALUE OF A FIELD
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+// 3. BUILD THE REPORT TEXT
+function generateReport() {
+
+    const sections = [];
+
+    sections.push("SURGICAL PATHOLOGY REPORT");
+    sections.push("=".repeat(55));
+
+    sections.push(
+        "Patient name: " + (getValue("patientName") || "Not entered")
+    );
+
+    sections.push(
+        "Patient ID: " + (getValue("patientId") || "Not entered")
+    );
+
+    sections.push(
+        "Age / Sex: " +
+        (getValue("age") || "Not entered") + " / " +
+        (getValue("sex") || "Not entered")
+    );
+
+    sections.push(
+        "Specimen number: " +
+        (getValue("specimenNumber") || "Not entered")
+    );
+
+    sections.push(
+        "Report date: " + (getValue("reportDate") || "Not entered")
+    );
+
+    sections.push(
+        "Requesting clinician: " +
+        (getValue("requestingDoctor") || "Not entered")
+    );
+
+    sections.push(
+        "Institution: " + (getValue("institution") || "Not entered")
+    );
+
+    sections.push("\nCLINICAL INFORMATION");
+    sections.push(getValue("clinicalInformation") || "Not entered");
+
+    sections.push("\nSPECIMEN");
+    sections.push(getValue("specimenType") || "Not entered");
+
+    
+sections.push("\nGROSS DESCRIPTION");
+sections.push(getValue("grossDescription") || "Not entered");
+
+sections.push("\nMICROSCOPIC DESCRIPTION");
+
+const microscopicText = document
+    .getElementById("microscopicDescription")
+    .innerText
+    .trim();
+
+sections.push(microscopicText || "Not entered");
+
+
+    sections.push("\nFINAL DIAGNOSIS");
+    sections.push(getValue("finalDiagnosis") || "Not entered");
+
+    if (getValue("comments")) {
+        sections.push("\nCOMMENTS");
+        sections.push(getValue("comments"));
+    }
+
+    return sections.join("\n");
+}
+
+// 4. UPDATE REPORT VIEW
+// Refresh only when the user has opened Report View.
+function updatePreview() {
+    const reportPanel = document.getElementById("reportViewPanel");
+
+    if (reportPanel && !reportPanel.hidden) {
+        updateReportViewContent();
+    }
+}
+
+function updateReportViewContent() {
+    document.getElementById("reportPreview").textContent =
+        generateReport();
+}
+
+function viewReport() {
+    updateReportViewContent();
+
+    const reportPanel = document.getElementById("reportViewPanel");
+    reportPanel.hidden = false;
+    reportPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function closeReportView() {
+    document.getElementById("reportViewPanel").hidden = true;
+}
+
+function printReport() {
+    updateReportViewContent();
+    document.getElementById("reportViewPanel").hidden = false;
+    window.print();
+}
+
+
+
+// 6. CLEAR ONE FIELD
+function clearField(id) {
+    document.getElementById(id).value = "";
+    updatePreview();
+    showStatus("Section cleared.");
+}
+
+// 7. COLLECT DATA FOR SAVING
+function collectFormData() {
+
+    const data = {};
+
+    fieldIds.forEach(function(id) {
+        data[id] = document.getElementById(id).value;
+    });
+
+    data.microscopicHTML =
+        document.getElementById("microscopicDescription").innerHTML;
+
+    return data;
+}
+
+// 8. SAVE DRAFT IN THIS BROWSER
+function saveDraft() {
+
+    const data = collectFormData();
+
+    localStorage.setItem(
+        "surgicalPathologyDraft",
+        JSON.stringify(data)
+    );
+
+    showStatus("Draft saved in this browser.");
+}
+
+// 9. LOAD SAVED DRAFT
+function loadDraft() {
+
+    const saved = localStorage.getItem(
+        "surgicalPathologyDraft"
+    );
+
+    if (!saved) {
+        showStatus("No saved draft was found.");
+        return;
+    }
+
+    const data = JSON.parse(saved);
+
+    fieldIds.forEach(function(id) {
+        document.getElementById(id).value = data[id] || "";
+    });
+
+    document.getElementById("microscopicDescription").innerHTML =
+        data.microscopicHTML || "";
+
+    document.getElementById("synopticFormContainer").hidden = true;
+    document.getElementById("synopticMenu").hidden = true;
+    activeSynopticOrgan = "";
+
+    updatePreview();
+    showStatus("Saved draft loaded.");
+}
+
+// 10. COPY THE COMPLETE REPORT
+async function copyReport() {
+
+    const report = generateReport();
+
+    try {
+        await navigator.clipboard.writeText(report);
+        showStatus("Complete report copied.");
+    } catch (error) {
+        showStatus(
+            "Copy was not permitted by the browser. " +
+            "Try opening this page in Chrome or Edge."
+        );
+    }
+}
+
+// 11. CLEAR THE ENTIRE REPORT
+function clearAll() {
+
+    const confirmed = confirm(
+        "Are you sure you want to clear all report fields?"
+    );
+
+    if (!confirmed) return;
+
+    fieldIds.forEach(function(id) {
+        document.getElementById(id).value = "";
+    });
+
+    document.getElementById("microscopicDescription").innerHTML = "";
+    document.getElementById("synopticFormContainer").hidden = true;
+    document.getElementById("synopticMenu").hidden = true;
+    activeSynopticOrgan = "";
+
+    updatePreview();
+    showStatus("All report fields cleared.");
+}
+
+// 12. DISPLAY STATUS MESSAGES
+function showStatus(message) {
+    document.getElementById("status").textContent = message;
+}
+
+// 13. REFRESH REPORT VIEW ONLY IF IT IS OPEN
+
+fieldIds.forEach(function(id) {
+
+    document.getElementById(id).addEventListener(
+        "input",
+        updatePreview
+    );
+
+    document.getElementById(id).addEventListener(
+        "change",
+        updatePreview
+    );
+
+});
+
+document.getElementById("microscopicDescription")
+    .addEventListener("input", updatePreview);
+
+
+// 14. INITIALIZE THE PAGE
+// Report View stays closed until the user clicks View report.
+
+
+
+// ========================================
+// SYNOPTIC FORM: BREAST
+// CAP Breast Invasive Resection 4.4.0.0
+// ========================================
+
+
+
+
+
+// BREAST FORM HTML
+function breastSynopticForm() {
+
+    return `
+    <h3>Invasive Carcinoma of the Breast: Resection</h3>
+
+    <div class="protocol-version">
+        CAP Protocol Version 4.4.0.0 | February 2020
+        <br>
+        AJCC 8th Edition
+    </div>
+
+    <!-- SPECIMEN -->
+
+    <div class="synoptic-group">
+        <h4>1. Specimen</h4>
+
+        ${selectField("Procedure", "procedure", [
+            "Excision (less than total mastectomy)",
+            "Total mastectomy (including nipple-sparing and skin-sparing mastectomy)",
+            "Other",
+            "Not specified"
+        ])}
+
+        ${textField("Other procedure", "procedureOther")}
+
+        ${selectField("Specimen Laterality", "laterality", [
+            "Right", "Left", "Not specified"
+        ])}
+
+        <p><strong>+ Tumor Site (optional)</strong></p>
+
+        ${checkboxField("Tumor Site", "tumorSite", [
+            "Upper outer quadrant",
+            "Lower outer quadrant",
+            "Upper inner quadrant",
+            "Lower inner quadrant",
+            "Central",
+            "Nipple",
+            "Not specified"
+        ])}
+
+        ${textField("Clock position", "clockPosition")}
+        ${textField("Distance from nipple (cm)", "nippleDistance")}
+        ${textField("Other tumor site", "otherTumorSite")}
+    </div>
+
+    <!-- TUMOR -->
+
+    <div class="synoptic-group">
+        <h4>2. Tumor</h4>
+
+        ${selectField("Tumor Size", "tumorSizeCategory", [
+            "Microinvasion only (≤1 mm)",
+            "Greatest dimension of largest invasive focus >1 mm",
+            "No residual invasive carcinoma",
+            "Size of largest invasive focus cannot be determined"
+        ])}
+
+        ${textField("Greatest dimension of largest invasive focus (mm)", "tumorSize")}
+        ${textField("Additional dimensions (mm)", "tumorAdditionalDimensions")}
+        ${textField("Explanation if size cannot be determined", "tumorSizeExplanation")}
+
+        ${selectField("Histologic Type", "histologicType", [
+            "No residual invasive carcinoma",
+            "Invasive carcinoma of no special type (ductal)",
+            "Micro-invasive carcinoma",
+            "Invasive lobular carcinoma",
+            "Invasive carcinoma with mixed ductal and lobular features",
+            "Tubular carcinoma",
+            "Invasive cribriform carcinoma",
+            "Mucinous carcinoma",
+            "Invasive micropapillary carcinoma",
+            "Apocrine adenocarcinoma",
+            "Metaplastic carcinoma",
+            "Encapsulated papillary carcinoma with invasion",
+            "Solid papillary carcinoma with invasion",
+            "Intraductal papillary adenocarcinoma with invasion",
+            "Adenoid cystic carcinoma",
+            "Neuroendocrine tumor",
+            "Neuroendocrine carcinoma",
+            "Invasive carcinoma, type cannot be determined",
+            "Other histologic type"
+        ])}
+
+        ${textField("Other histologic type / explanation", "otherHistology")}
+
+        <p><strong>Histologic Grade (Nottingham Histologic Score)</strong></p>
+
+        ${selectField("Glandular / Tubular Differentiation", "tubuleScore", [
+            "Score 1 (>75%)",
+            "Score 2 (10% to 75%)",
+            "Score 3 (<10%)",
+            "Only microinvasion present (not graded)",
+            "No residual invasive carcinoma",
+            "Score cannot be determined"
+        ])}
+
+        ${selectField("Nuclear Pleomorphism", "nuclearScore", [
+            "Score 1",
+            "Score 2",
+            "Score 3",
+            "Only microinvasion present (not graded)",
+            "No residual invasive carcinoma",
+            "Score cannot be determined"
+        ])}
+
+        ${selectField("Mitotic Rate", "mitoticScore", [
+            "Score 1", "Score 2", "Score 3",
+            "Only microinvasion present (not graded)",
+            "No residual invasive carcinoma",
+            "Score cannot be determined"
+        ])}
+
+        ${selectField("Overall Grade", "overallGrade", [
+            "Grade 1 (scores 3, 4, or 5)",
+            "Grade 2 (scores 6 or 7)",
+            "Grade 3 (scores 8 or 9)",
+            "Only microinvasion present (not graded)",
+            "No residual invasive carcinoma",
+            "Score cannot be determined"
+        ])}
+
+        ${selectField("Ductal Carcinoma In Situ (DCIS)", "dcis", [
+            "Not identified", "Present", "Cannot be excluded"
+        ])}
+
+        ${selectField("Lobular Carcinoma In Situ (LCIS)", "lcis", [
+            "Not identified", "Present"
+        ])}
+    </div>
+
+    <!-- TUMOR EXTENSION -->
+
+    <div class="synoptic-group">
+        <h4>3. Tumor Extension</h4>
+
+        <p><strong>Skin</strong></p>
+
+        ${selectField("Skin involvement", "skinInvolvement", [
+            "Skin is not present",
+            "Skin is present and uninvolved",
+            "Invasive carcinoma directly invades dermis or epidermis without skin ulceration",
+            "Invasive carcinoma directly invades dermis or epidermis with skin ulceration",
+            "Satellite skin foci of invasive carcinoma are present"
+        ])}
+
+        <p><strong>Nipple</strong></p>
+
+        ${selectField("Nipple involvement", "nippleInvolvement", [
+            "DCIS does not involve nipple epidermis",
+            "DCIS involves nipple epidermis (Paget disease of the nipple)"
+        ])}
+
+        <p><strong>Skeletal Muscle</strong></p>
+
+        ${selectField("Skeletal muscle", "skeletalMuscle", [
+            "No skeletal muscle present",
+            "Skeletal muscle present and uninvolved",
+            "Skeletal muscle present and involved by carcinoma"
+        ])}
+    </div>
+
+    <!-- MARGINS -->
+
+    <div class="synoptic-group">
+        <h4>4. Margins</h4>
+
+        ${selectField("Margin Status for Invasive Carcinoma", "invasiveMargin", [
+            "All margins negative for invasive carcinoma",
+            "Invasive carcinoma present at margin"
+        ])}
+
+        ${textField("Closest margin to invasive carcinoma", "closestInvasiveMargin")}
+        ${textField("Distance to closest margin (mm)", "invasiveMarginDistance")}
+
+        ${selectField("Margin Status for DCIS", "dcisMargin", [
+            "Not applicable",
+            "All margins negative for DCIS",
+            "DCIS present at margin"
+        ])}
+
+        ${textField("Closest margin to DCIS", "closestDcisMargin")}
+        ${textField("Distance to closest DCIS margin (mm)", "dcisMarginDistance")}
+    </div>
+
+    <!-- LYMPH NODES -->
+
+    <div class="synoptic-group">
+        <h4>5. Regional Lymph Nodes</h4>
+
+        ${selectField("Regional Lymph Node Status", "nodeStatus", [
+            "No lymph nodes submitted or found",
+            "Uninvolved by tumor cells",
+            "Involved by tumor cells"
+        ])}
+
+        ${textField("Total number of lymph nodes examined", "nodesExamined")}
+        ${textField("Number of sentinel nodes examined", "sentinelNodes")}
+        ${textField("Number with macrometastases", "macroNodes")}
+        ${textField("Number with micrometastases", "microNodes")}
+        ${textField("Number with isolated tumor cells", "itcNodes")}
+        ${textField("Size of largest metastatic deposit (mm)", "largestNodalDeposit")}
+
+        ${selectField("Extranodal Extension", "extranodalExtension", [
+            "Not identified", "Present", "Cannot be determined"
+        ])}
+    </div>
+
+    <!-- TREATMENT EFFECT -->
+
+    <div class="synoptic-group">
+        <h4>6. Treatment Effect</h4>
+
+        ${selectField("Treatment Effect in the Breast", "breastTreatmentEffect", [
+            "No known presurgical therapy",
+            "No definite response to presurgical therapy in invasive carcinoma",
+            "Probable or definite response to presurgical therapy in invasive carcinoma",
+            "No residual invasive carcinoma is present in the breast after presurgical therapy"
+        ])}
+
+        ${selectField("Treatment Effect in the Lymph Nodes", "nodeTreatmentEffect", [
+            "Not applicable",
+            "No definite response to presurgical therapy in metastatic carcinoma",
+            "Probable or definite response to presurgical therapy in metastatic carcinoma",
+            "No lymph node metastases; fibrous scarring or histiocytic aggregates possibly related to prior metastases",
+            "No lymph node metastases and no fibrous scarring or histiocytic aggregates"
+        ])}
+    </div>
+
+    <!-- STAGE -->
+
+    <div class="synoptic-group">
+        <h4>7. Pathologic Stage Classification (pTNM, AJCC 8th Edition)</h4>
+
+        <p><strong>TNM Descriptors</strong></p>
+
+        ${checkboxField("TNM Descriptors", "tnmDescriptors", [
+            "m (multiple foci of invasive carcinoma)",
+            "r (recurrent)",
+            "y (posttreatment)"
+        ])}
+
+        ${textField("Primary Tumor (pT)", "pT")}
+        ${textField("Regional Lymph Nodes (pN)", "pN")}
+        ${textField("Distant Metastasis (pM, only if pathologically confirmed)", "pM")}
+    </div>
+
+    <!-- ADDITIONAL OPTIONAL ITEMS -->
+
+    <div class="synoptic-group">
+        <h4>8. Additional Pathologic Findings</h4>
+
+        ${selectField("Lymphovascular Invasion (+ optional)", "lvi", [
+            "Not identified", "Present", "Cannot be determined"
+        ])}
+
+        ${selectField("Dermal Lymphovascular Invasion (+ optional)", "dermalLvi", [
+            "No skin present", "Not identified", "Present", "Cannot be determined"
+        ])}
+
+        ${textField("Additional pathologic findings (+ optional)", "additionalFindings")}
+        ${textField("Comments (+ optional)", "breastComments")}
+    </div>
+    `;
+}
+
+
+// FIELD BUILDERS
+
+function selectField(label, name, options) {
+
+    return `
+    <div class="synoptic-field">
+        <label>${label}</label>
+        <select data-synoptic="${name}">
+            <option value="">Select response</option>
+            ${options.map(option =>
+                `<option value="${option}">${option}</option>`
+            ).join("")}
+        </select>
+    </div>`;
+}
+
+function textField(label, name) {
+
+    return `
+    <div class="synoptic-field">
+        <label>${label}</label>
+        <input type="text" data-synoptic="${name}">
+    </div>`;
+}
+
+function checkboxField(label, name, options) {
+
+    return `
+    <div class="synoptic-field">
+        <label>${label}</label>
+
+        ${options.map(option => `
+            <label class="synoptic-option">
+                <input type="checkbox"
+                       data-synoptic-check="${name}"
+                       value="${option}">
+                ${option}
+            </label>
+        `).join("")}
+    </div>`;
+}
+
+
+// CREATE SYNOPTIC REPORT TEXT
+
+function generateBreastSynoptic() {
+
+    const container =
+        document.getElementById("synopticFormContent");
+
+    const lines = [];
+
+    lines.push(
+        "Protocol: CAP Breast Invasive Carcinoma Resection, Version 4.4.0.0"
+    );
+
+
+    container.querySelectorAll("[data-synoptic]").forEach(field => {
+
+        const value = field.value.trim();
+
+        if (value) {
+            const label = field.previousElementSibling?.textContent ||
+                field.parentElement.querySelector("label")?.textContent ||
+                field.dataset.synoptic;
+
+            lines.push("• " + label.trim() + ": " + value);
+        }
+    });
+
+    const checkboxGroups = {};
+
+    container.querySelectorAll("[data-synoptic-check]:checked")
+        .forEach(field => {
+
+            const name = field.dataset.synopticCheck;
+
+            if (!checkboxGroups[name]) {
+                checkboxGroups[name] = [];
+            }
+
+            checkboxGroups[name].push(field.value);
+        });
+
+    Object.keys(checkboxGroups).forEach(name => {
+
+        lines.push(
+            "• " + name + ": " + checkboxGroups[name].join(", ")
+        );
+    });
+
+    return lines.join("\n");
+}
+
+
+
+function generateColonSynoptic() {
+
+    const container =
+        document.getElementById("synopticFormContent");
+
+    const lines = [];
+
+    lines.push(
+        "Protocol: CAP Colon and Rectum Resection, Version 4.4.0.1" 
+        + " |" + 
+        " September 2025" + " |"+ " AJCC 8"
+    );
+
+    container.querySelectorAll("[data-synoptic]").forEach(field => {
+
+        const value = field.value.trim();
+
+        if (value) {
+
+            const label =
+                field.parentElement.querySelector("label")?.textContent ||
+                field.dataset.synoptic;
+
+            lines.push("• " + label.trim() + ": " + value);
+        }
+    });
+
+    const checkboxGroups = {};
+
+    container.querySelectorAll("[data-synoptic-check]:checked")
+        .forEach(field => {
+
+            const name = field.dataset.synopticCheck;
+
+            if (!checkboxGroups[name]) {
+                checkboxGroups[name] = [];
+            }
+
+            checkboxGroups[name].push(field.value);
+        });
+
+    Object.keys(checkboxGroups).forEach(name => {
+
+        lines.push(
+            "• " + name + ": " + checkboxGroups[name].join(", ")
+        );
+    });
+
+    return lines.join("\n");
+}
+
+
+function generateThyroidSynoptic() {
+
+    const container =
+        document.getElementById("synopticFormContent");
+
+    const lines = [];
+
+    lines.push(
+        "Protocol: CAP Thyroid, Version 4.4.0.0" + " |" + 
+        " March 2023" + " |"+ " AJCC-UICC 8"
+    );
+
+    
+    lines.push("");
+
+    // Dropdown and text fields
+    container.querySelectorAll("[data-synoptic]").forEach(field => {
+
+        const value = field.value.trim();
+
+        if (value) {
+
+            const label =
+                field.parentElement.querySelector("label")?.textContent ||
+                field.dataset.synoptic;
+
+            lines.push("• " + label.trim() + ": " + value);
+        }
+    });
+
+    // Checkbox fields
+    const checkboxGroups = {};
+
+    container.querySelectorAll("[data-synoptic-check]:checked")
+        .forEach(field => {
+
+            const name = field.dataset.synopticCheck;
+
+            if (!checkboxGroups[name]) {
+                checkboxGroups[name] = [];
+            }
+
+            checkboxGroups[name].push(field.value);
+        });
+
+    Object.keys(checkboxGroups).forEach(name => {
+
+        lines.push(
+            "• " + name + ": " +
+            checkboxGroups[name].join(", ")
+        );
+    });
+
+    return lines.join("\n");
+}
+
+
+
+
+// INSERT INTO MICROSCOPIC DESCRIPTION
+
+
+function insertSynopticReport() {
+
+    let report = "";
+
+    if (activeSynopticOrgan === "Breast") {
+        report = generateBreastSynoptic();
+    }
+
+    else if (activeSynopticOrgan === "Colon/Rectum") {
+        report = generateColonSynoptic();
+    }
+
+    else if (activeSynopticOrgan === "Thyroid") {
+    report = generateThyroidSynoptic();
+}
+
+    else {
+        alert("This organ template is not yet available.");
+        return;
+    }
+
+    if (!report.trim()) {
+        alert("Please enter synoptic responses first.");
+        return;
+    }
+
+    const editor =
+        document.getElementById("microscopicDescription");
+
+    // Remove only the previously inserted synoptic block.
+    const oldHeading = editor.querySelector(".synoptic-heading");
+    const oldContent = editor.querySelector(".synoptic-template-content");
+
+    if (oldHeading) oldHeading.remove();
+    if (oldContent) oldContent.remove();
+
+    const heading = document.createElement("div");
+    heading.className = "synoptic-heading";
+    heading.textContent = "Synoptic Report";
+
+    const content = document.createElement("div");
+    content.className = "synoptic-template-content";
+    content.textContent = report;
+
+    editor.appendChild(heading);
+    editor.appendChild(content);
+
+    closeSynopticForm();
+    updatePreview();
+}
+
+
+
+function closeSynopticForm() {
+
+    document.getElementById("synopticFormContainer").hidden = true;
+
+    document.getElementById("synopticOrgan").value = "";
+
+    activeSynopticOrgan = "";
+}
+
+
+
+// ========================================
+// SYNOPTIC FORM: COLON AND RECTUM
+// CAP Version 4.4.0.1
+// Posting Date: September 2025
+// AJCC 8
+// ========================================
+
+function colonSynopticForm() {
+
+    return `
+    <h3>Colon and Rectum: Resection</h3>
+
+    <div class="protocol-version">
+        CAP Protocol Version 4.4.0.1 |
+        September 2025 | AJCC 8
+    </div>
+
+    <!-- SPECIMEN -->
+
+    <div class="synoptic-group">
+        <h4>1. Specimen</h4>
+
+        ${selectField("Procedure", "crProcedure", [
+            "Right hemicolectomy",
+            "Transverse colectomy",
+            "Left hemicolectomy",
+            "Sigmoidectomy",
+            "Low anterior resection",
+            "Total abdominal colectomy",
+            "Abdominoperineal resection",
+            "Other",
+            "Not specified"
+        ])}
+
+        ${textField("Other procedure", "crOtherProcedure")}
+
+        ${selectField("Macroscopic Evaluation of Mesorectum (rectal cancers only)", "mesorectum", [
+            "Not applicable",
+            "Complete",
+            "Near complete",
+            "Incomplete",
+            "Cannot be determined"
+        ])}
+
+        ${textField("Explanation if mesorectum cannot be determined", "mesorectumExplanation")}
+    </div>
+
+    <!-- TUMOR SITE -->
+
+    <div class="synoptic-group">
+        <h4>2. Tumor Site</h4>
+
+        ${checkboxField("Tumor Site (select all that apply)", "crTumorSite", [
+            "Cecum",
+            "Ileocecal valve",
+            "Ascending colon",
+            "Hepatic flexure",
+            "Transverse colon",
+            "Splenic flexure",
+            "Descending colon",
+            "Sigmoid colon",
+            "Rectosigmoid",
+            "Rectum",
+            "Colon, NOS"
+        ])}
+
+        ${textField("Specify site details / explanation", "crTumorSiteDetails")}
+
+        ${selectField("Rectal Tumor Location", "rectalLocation", [
+            "Not applicable",
+            "Entirely above anterior peritoneal reflection",
+            "Entirely below anterior peritoneal reflection",
+            "Straddles anterior peritoneal reflection",
+            "Not specified"
+        ])}
+    </div>
+
+    <!-- TUMOR CHARACTERISTICS -->
+
+    <div class="synoptic-group">
+        <h4>3. Tumor Characteristics</h4>
+
+        ${selectField("Histologic Type", "crHistology", [
+            "Adenocarcinoma",
+            "Mucinous adenocarcinoma",
+            "Poorly cohesive carcinoma",
+            "Signet-ring cell carcinoma",
+            "Medullary carcinoma",
+            "Serrated adenocarcinoma",
+            "Micropapillary adenocarcinoma",
+            "Adenoma-like adenocarcinoma",
+            "Adenosquamous carcinoma",
+            "Undifferentiated carcinoma, NOS",
+            "Carcinoma with sarcomatoid component",
+            "Large cell neuroendocrine carcinoma",
+            "Small cell neuroendocrine carcinoma",
+            "Mixed neuroendocrine-non-neuroendocrine neoplasm (MiNEN)",
+            "Other histologic type not listed",
+            "Carcinoma, type cannot be determined"
+        ])}
+
+        ${textField("Specify other histologic type / MiNEN components", "crOtherHistology")}
+
+        ${textField("Histologic Type Comment (+ optional)", "crHistologyComment")}
+
+        ${selectField("Histologic Grade", "crGrade", [
+            "G1, well-differentiated",
+            "G2, moderately differentiated",
+            "G3, poorly differentiated",
+            "G4, undifferentiated",
+            "Other",
+            "GX, cannot be assessed",
+            "Not applicable"
+        ])}
+
+        ${textField("Other grade explanation", "crOtherGrade")}
+
+        ${textField("Tumor Size – Greatest dimension (cm)", "crTumorSize")}
+
+        ${textField("Additional tumor dimensions (cm) (+ optional)", "crTumorDimensions")}
+
+        ${textField("Explanation if tumor size cannot be determined", "crSizeExplanation")}
+
+        ${selectField("Multiple Primary Sites", "multiplePrimarySites", [
+            "Not applicable (no additional primary sites present)",
+            "Present"
+        ])}
+
+        ${textField("Specify additional primary site(s)", "additionalPrimarySites")}
+    </div>
+
+    <!-- TUMOR EXTENT -->
+
+    <div class="synoptic-group">
+        <h4>4. Tumor Extent</h4>
+
+        ${selectField("Tumor Extent", "crTumorExtent", [
+            "No invasion (high-grade dysplasia)",
+            "Invades lamina propria / muscularis mucosae (intramucosal carcinoma)",
+            "Invades submucosa",
+            "Invades into muscularis propria",
+            "Invades through muscularis propria into the pericolic or perirectal tissue",
+            "Invades visceral peritoneum (including tumor continuous with serosal surface through area of inflammation)",
+            "Directly invades or adheres to adjacent structure(s)",
+            "Cannot be determined",
+            "No evidence of primary tumor"
+        ])}
+
+        ${textField("Specify adjacent structures involved", "adjacentStructures")}
+
+        <h4>Submucosal Invasion (required only for pT1 tumors)</h4>
+
+        ${selectField("Submucosal Invasion", "submucosalInvasion", [
+            "Not applicable (not a pT1 tumor)",
+            "Not identified",
+            "Present"
+        ])}
+
+        ${selectField("Depth of Submucosal Invasion", "submucosalDepth", [
+            "Less than 1 mm",
+            "Greater than or equal to 1 mm and less than 2 mm",
+            "Greater than 2 mm",
+            "Cannot be determined"
+        ])}
+
+        ${textField("Exact depth of submucosal invasion (mm)", "exactSubmucosalDepth")}
+
+        ${selectField("Extent of Submucosal Invasion", "submucosalExtent", [
+            "Tumor invades into upper one third of submucosa",
+            "Tumor invades into middle one third of submucosa",
+            "Tumor invades into lower one third of submucosa",
+            "Cannot be determined"
+        ])}
+
+        ${textField("Explanation if depth or extent cannot be determined", "submucosalExplanation")}
+
+        ${selectField("Macroscopic Tumor Perforation", "tumorPerforation", [
+            "Not identified",
+            "Present",
+            "Cannot be determined"
+        ])}
+    </div>
+
+    <!-- INVASION -->
+
+    <div class="synoptic-group">
+        <h4>5. Lymphatic / Vascular and Perineural Invasion</h4>
+
+        ${checkboxField("Lymphatic and/or Vascular Invasion (select all that apply)", "crLvi", [
+            "Not identified",
+            "Small vessel",
+            "Large vessel (venous), intramural",
+            "Large vessel (venous), extramural",
+            "Present, NOS",
+            "Cannot be determined"
+        ])}
+
+        ${textField("Specify invasion details", "crLviDetails")}
+
+        ${selectField("Perineural Invasion", "crPni", [
+            "Not identified",
+            "Present",
+            "Cannot be determined"
+        ])}
+    </div>
+
+    <!-- TUMOR BUDDING -->
+
+    <div class="synoptic-group">
+        <h4>6. Tumor Budding</h4>
+
+        ${selectField("Tumor Budding Score", "tumorBudding", [
+            "Not applicable",
+            "Low (0-4)",
+            "Intermediate (5-9)",
+            "High (10 or more)",
+            "Cannot be determined"
+        ])}
+
+        ${textField("Number of Tumor Buds per hotspot field (+ optional)", "numberTumorBuds")}
+
+        <p class="small-note">
+            CAP defines the hotspot field area as 0.785 mm².
+        </p>
+    </div>
+
+    <!-- POLYP -->
+
+    <div class="synoptic-group">
+        <h4>7. Type of Polyp in Which Invasive Carcinoma Arose (+ Optional)</h4>
+
+        ${selectField("Type of Polyp", "polypType", [
+            "None identified",
+            "Tubular adenoma",
+            "Villous adenoma",
+            "Tubulovillous adenoma",
+            "Traditional serrated adenoma",
+            "Sessile serrated adenoma / sessile serrated polyp",
+            "Hamartomatous polyp",
+            "Other"
+        ])}
+
+        ${textField("Other polyp type", "otherPolypType")}
+    </div>
+
+    <!-- TREATMENT EFFECT -->
+
+    <div class="synoptic-group">
+        <h4>8. Treatment Effect</h4>
+
+        ${selectField("Treatment Effect", "crTreatmentEffect", [
+            "No known presurgical therapy",
+            "Present, with no viable cancer cells (complete response, score 0)",
+            "Present, with single cells or rare small groups of cancer cells (near complete response, score 1)",
+            "Present, with residual cancer showing evident tumor regression, but more than single cells or rare small groups of cancer cells (partial response, score 2)",
+            "Present, NOS",
+            "Absent, with extensive residual cancer and no evident tumor regression (poor or no response, score 3)",
+            "Cannot be determined"
+        ])}
+    </div>
+
+    <!-- MARGINS -->
+
+    <div class="synoptic-group">
+        <h4>9. Margins</h4>
+
+        ${selectField("Margin Status for Invasive Carcinoma", "crInvasiveMargin", [
+            "All margins negative for invasive carcinoma",
+            "Invasive carcinoma present at margin",
+            "Other",
+            "Cannot be determined",
+            "Not applicable"
+        ])}
+
+        ${checkboxField("Closest Margin(s) to Invasive Carcinoma (+ optional)", "crClosestMargin", [
+            "Proximal",
+            "Distal",
+            "Radial (circumferential)",
+            "Mesenteric",
+            "Deep",
+            "Mucosal",
+            "Other"
+        ])}
+
+        ${textField("Specify other / mucosal margin", "crOtherMargin")}
+
+        ${textField("Distance to closest margin (cm or mm)", "crMarginDistance")}
+
+        ${textField("Distance to radial / circumferential margin (cm or mm; rectal tumors)", "crRadialDistance")}
+
+        ${textField("Distance to distal margin (cm or mm; rectal tumors)", "crDistalDistance")}
+
+        ${checkboxField("Margin(s) Involved by Invasive Carcinoma", "crInvolvedMargin", [
+            "Proximal",
+            "Distal",
+            "Radial (circumferential)",
+            "Mesenteric",
+            "Deep",
+            "Mucosal",
+            "Other"
+        ])}
+
+        ${selectField("Margin Status for Non-Invasive Tumor", "crNonInvasiveMargin", [
+            "All margins negative for high-grade dysplasia / intramucosal carcinoma and low-grade dysplasia",
+            "High-grade dysplasia / intramucosal carcinoma present at margin",
+            "Low-grade dysplasia present at margin",
+            "Other",
+            "Cannot be determined",
+            "Not applicable"
+        ])}
+
+        ${textField("Specify margin involved by non-invasive tumor", "crNonInvasiveMarginDetails")}
+
+        ${textField("Margin Comment (+ optional)", "crMarginComment")}
+    </div>
+
+    <!-- REGIONAL LYMPH NODES -->
+
+    <div class="synoptic-group">
+        <h4>10. Regional Lymph Nodes</h4>
+
+        ${selectField("Regional Lymph Node Status", "crNodeStatus", [
+            "Not applicable",
+            "Regional lymph nodes present",
+            "No regional lymph nodes submitted or found",
+            "Cannot be determined"
+        ])}
+
+        ${textField("Number of lymph nodes examined", "crNodesExamined")}
+
+        ${textField("Number of lymph nodes involved", "crNodesPositive")}
+
+        ${textField("Number of lymph nodes with isolated tumor cells (+ optional)", "crNodesITC")}
+
+        ${selectField("Tumor Deposits", "crTumorDeposits", [
+            "Not identified",
+            "Present",
+            "Cannot be determined"
+        ])}
+
+        ${textField("Number of tumor deposits", "crDepositNumber")}
+    </div>
+
+    <!-- PATHOLOGIC STAGE -->
+
+    <div class="synoptic-group">
+        <h4>11. Pathologic Stage Classification (pTNM, AJCC 8)</h4>
+
+        ${selectField("Modified Classification (select all that apply)", "crModifiedClassification", [
+            "Not applicable",
+            "y (post-neoadjuvant therapy)",
+            "r (recurrence)"
+        ])}
+
+        ${selectField("pT Category", "crPT", [
+            "pT not assigned (cannot be determined based on available pathological information)",
+            "pT0: No evidence of primary tumor",
+            "pTis: Carcinoma in situ, intramucosal carcinoma",
+            "pT1: Tumor invades the submucosa",
+            "pT2: Tumor invades the muscularis propria",
+            "pT3: Tumor invades through the muscularis propria into pericolorectal tissues",
+            "pT4a: Tumor invades through the visceral peritoneum",
+            "pT4b: Tumor directly invades or adheres to adjacent organs or structures",
+            "pT4 (subcategory cannot be determined)"
+        ])}
+
+        ${selectField("T Suffix (required only if applicable)", "crTSuffix", [
+            "Not applicable",
+            "(m) Multiple primary synchronous tumors in a single organ"
+        ])}
+
+        ${selectField("pN Category", "crPN", [
+            "pN not assigned (no nodes submitted or found)",
+            "pN not assigned (cannot be determined based on available pathological information)",
+            "pN0: No regional lymph node metastasis",
+            "pN1a: One regional lymph node is positive",
+            "pN1b: Two or three regional lymph nodes are positive",
+            "pN1c: No regional lymph nodes are positive, but tumor deposits are present",
+            "pN1 (subcategory cannot be determined)",
+            "pN2a: Four to six regional lymph nodes are positive",
+            "pN2b: Seven or more regional lymph nodes are positive",
+            "pN2 (subcategory cannot be assessed)"
+        ])}
+
+        ${selectField("pM Category (only if pathologically confirmed)", "crPM", [
+            "Not applicable – pM cannot be determined from submitted specimen(s)",
+            "pM1a: Metastasis to one site or organ without peritoneal metastasis",
+            "pM1b: Metastasis to two or more sites or organs without peritoneal metastasis",
+            "pM1c: Peritoneal surface metastasis alone or with other metastases",
+            "pM1 (subcategory cannot be determined)"
+        ])}
+    </div>
+
+    <!-- ADDITIONAL FINDINGS -->
+
+    <div class="synoptic-group">
+        <h4>12. Additional Findings (+ Optional)</h4>
+
+        ${checkboxField("Additional Findings", "crAdditionalFindings", [
+            "None identified",
+            "Adenoma(s)",
+            "Ulcerative colitis",
+            "Crohn disease",
+            "Diverticulosis",
+            "Dysplasia arising in inflammatory bowel disease",
+            "Other"
+        ])}
+
+        ${textField("Specify other additional findings", "crOtherAdditionalFindings")}
+    </div>
+
+    <!-- COMMENTS -->
+
+    <div class="synoptic-group">
+        <h4>13. Comments</h4>
+
+        ${textField("Comment(s)", "crComments")}
+    </div>
+    `;
+}
+
+function thyroidSynopticForm() {
+    return `
+    <h3>Thyroid CAP Synoptic Report</h3>
+
+    <div class="protocol-version">
+        CAP Protocol Version v4.4.0.0 |
+        March 2023 | AJCC-UICC 8
+    </div>
+
+        <hr>
+
+        <h4>1. Clinical Information (Optional)</h4>
+
+        ${checkboxField("Predisposing Conditions", "thPredisposing", [
+            "Radiation exposure",
+            "Family history of thyroid cancer",
+            "Other"
+        ])}
+        ${textField("Specify predisposing condition details", "thPredisposingDetails")}
+        ${textField("Preoperative biopsy diagnosis and results", "thPreoperativeBiopsy")}
+        ${textField("Preoperative serum marker findings", "thPreoperativeMarkers")}
+        ${textField("Postoperative serum marker findings", "thPostoperativeMarkers")}
+        ${textField("Clinical history", "thClinicalHistory")}
+
+        <hr>
+        <h4>2. Specimen</h4>
+
+        ${selectField("Procedure", "thProcedure", [
+            "Right partial excision",
+            "Left partial excision",
+            "Partial excision, other",
+            "Right lobectomy",
+            "Left lobectomy",
+            "Right lobectomy with isthmusectomy (hemithyroidectomy)",
+            "Left lobectomy with isthmusectomy (hemithyroidectomy)",
+            "Right hemithyroidectomy with partial left lobectomy",
+            "Left hemithyroidectomy with partial right lobectomy",
+            "Total thyroidectomy",
+            "Completion thyroidectomy (reoperative)",
+            "Other",
+            "Not specified"
+        ])}
+        ${textField("Specify other procedure, if applicable", "thProcedureOther")}
+
+        <hr>
+        <h4>3. Tumor</h4>
+
+        ${selectField("Tumor focality", "thFocality", [
+            "Unifocal",
+            "Multifocal",
+            "Cannot be determined"
+        ])}
+        ${textField("Explain if focality cannot be determined", "thFocalityExplain")}
+        ${textField("Tumor identifier (required only for multiple tumors)", "thTumorIdentifier")}
+
+        ${checkboxField("Tumor site (select all that apply)", "thTumorSite", [
+            "Right lobe",
+            "Left lobe",
+            "Isthmus",
+            "Pyramidal lobe",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Specify other tumor site or explanation", "thTumorSiteOther")}
+
+        ${textField("Tumor size — greatest dimension (cm)", "thTumorSize")}
+        ${textField("Additional tumor dimensions (cm)", "thTumorAdditionalDimensions")}
+        ${textField("Explain if tumor size cannot be determined", "thTumorSizeExplain")}
+
+        <h4>Histologic Tumor Type and Subtype</h4>
+        ${selectField("Histologic tumor type / subtype", "thHistology", [
+            "Low-risk follicular cell-derived: Thyroid follicular tumor of uncertain malignant potential",
+            "Low-risk follicular cell-derived: Thyroid well-differentiated tumor of uncertain malignant potential",
+            "Low-risk follicular cell-derived: Hyalinizing trabecular tumor",
+            "Low-risk follicular cell-derived: NIFTP",
+            "Low-risk follicular cell-derived: Other",
+
+            "Follicular thyroid carcinoma: Minimally invasive",
+            "Follicular thyroid carcinoma: Encapsulated angioinvasive",
+            "Follicular thyroid carcinoma: Widely invasive",
+            "Follicular thyroid carcinoma: Other",
+
+            "Invasive encapsulated follicular variant papillary carcinoma: Minimally invasive",
+            "Invasive encapsulated follicular variant papillary carcinoma: Minimally invasive oncocytic variant",
+            "Invasive encapsulated follicular variant papillary carcinoma: Encapsulated angioinvasive",
+            "Invasive encapsulated follicular variant papillary carcinoma: Encapsulated angioinvasive oncocytic",
+            "Invasive encapsulated follicular variant papillary carcinoma: Widely invasive",
+            "Invasive encapsulated follicular variant papillary carcinoma: Widely invasive oncocytic",
+            "Invasive encapsulated follicular variant papillary carcinoma: Other",
+
+            "Papillary thyroid carcinoma: Classic subtype",
+            "Papillary thyroid carcinoma: Encapsulated classic subtype",
+            "Papillary thyroid carcinoma: Oncocytic classic subtype",
+            "Papillary thyroid carcinoma: Infiltrative follicular subtype",
+            "Papillary thyroid carcinoma: Tall cell subtype",
+            "Papillary thyroid carcinoma: Hobnail subtype",
+            "Papillary thyroid carcinoma: Columnar cell subtype",
+            "Papillary thyroid carcinoma: Clear cell subtype",
+            "Papillary thyroid carcinoma: Spindle cell subtype",
+            "Papillary thyroid carcinoma: Solid subtype",
+            "Papillary thyroid carcinoma: Diffuse sclerosing subtype",
+            "Papillary thyroid carcinoma with fibromatosis / fasciitis-like / desmoid type stroma",
+            "Papillary thyroid carcinoma: Warthin-like subtype",
+            "Papillary thyroid carcinoma: Other subtype",
+
+            "Oncocytic carcinoma: Minimally invasive",
+            "Oncocytic carcinoma: Encapsulated angioinvasive",
+            "Oncocytic carcinoma: Widely invasive",
+            "Oncocytic carcinoma: Other",
+
+            "High-grade follicular cell-derived differentiated carcinoma: High-grade follicular thyroid carcinoma",
+            "High-grade follicular cell-derived differentiated carcinoma: High-grade invasive encapsulated follicular variant papillary carcinoma",
+            "High-grade follicular cell-derived differentiated carcinoma: High-grade papillary thyroid carcinoma",
+            "High-grade follicular cell-derived differentiated carcinoma: High-grade oncocytic carcinoma",
+            "High-grade follicular cell-derived differentiated carcinoma: NOS",
+
+            "Poorly differentiated thyroid carcinoma: NOS",
+            "Poorly differentiated thyroid carcinoma: Oncocytic",
+            "Poorly differentiated thyroid carcinoma: Other",
+
+            "Anaplastic follicular cell-derived carcinoma: NOS",
+            "Anaplastic follicular cell-derived carcinoma: Focal or minor component without extrathyroidal extension",
+            "Anaplastic follicular cell-derived carcinoma: Major component",
+            "Anaplastic follicular cell-derived carcinoma: Other",
+
+            "Other malignant follicular cell-derived thyroid neoplasm",
+
+            "C-cell-derived: Medullary thyroid carcinoma",
+            "C-cell-derived: Other medullary thyroid carcinoma",
+
+            "Mixed medullary and follicular cell-derived: Mixed medullary and follicular thyroid carcinoma",
+            "Mixed medullary and follicular cell-derived: Mixed medullary and follicular variant papillary carcinoma",
+            "Mixed medullary and follicular cell-derived: Mixed medullary and papillary thyroid carcinoma",
+            "Mixed medullary and follicular cell-derived: Other",
+
+            "Salivary gland-type: Mucoepidermoid carcinoma",
+            "Salivary gland-type: Secretory carcinoma",
+            "Salivary gland-type: Other",
+
+            "Thymic neoplasm: Thymoma family",
+            "Thymic neoplasm: Thymic carcinoma family",
+            "Thymic neoplasm: SETTLE",
+            "Thymic neoplasm: Other",
+
+            "Uncertain cytogenesis: Cribriform-morular thyroid carcinoma",
+            "Uncertain cytogenesis: Sclerosing mucoepidermoid carcinoma with eosinophilia (SMECE)",
+            "Uncertain cytogenesis: Other",
+
+            "Embryonal thyroid neoplasm: Thyroblastoma",
+            "Other histologic type not listed",
+            "Malignant thyroid neoplasm, type cannot be determined"
+        ])}
+        ${textField("Specify other histologic type or subtype", "thHistologyOther")}
+        ${textField("Histology comment", "thHistologyComment")}
+
+        <hr>
+        <h4>4. Tumor Proliferative Activity</h4>
+
+        ${selectField("Mitotic rate", "thMitoticRate", [
+            "Less than 3 mitoses per 2 mm²",
+            "Greater than or equal to 3 but less than 5 mitoses per 2 mm²",
+            "Greater than or equal to 5 mitoses per 2 mm²",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Specify mitoses per 2 mm²", "thMitoticCount")}
+        ${textField("Specify other mitotic rate", "thMitoticOther")}
+
+        ${selectField("Ki-67 labeling index", "thKi67", [
+            "Not applicable",
+            "Specify percentage",
+            "Pending"
+        ])}
+        ${textField("Ki-67 labeling index (%)", "thKi67Percent")}
+        ${selectField("Ki-67 methodology", "thKi67Method", [
+            "Manual count",
+            "Automated image analysis",
+            "Other"
+        ])}
+        ${textField("Specify other Ki-67 methodology or pending details", "thKi67Other")}
+
+        <hr>
+        <h4>5. Tumor Necrosis and Invasion</h4>
+
+        ${selectField("Tumor necrosis", "thNecrosis", [
+            "Not identified",
+            "Present",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Specify other tumor necrosis finding", "thNecrosisOther")}
+
+        ${selectField("Angioinvasion (vascular invasion)", "thAngioinvasion", [
+            "Not identified",
+            "Present, extent specified",
+            "Present, extent not specified",
+            "Present, extent cannot be specified",
+            "Cannot be determined"
+        ])}
+        ${textField("If present, specify extent and number of vessels involved", "thAngioinvasionExtent")}
+
+        ${selectField("Lymphatic invasion", "thLymphaticInvasion", [
+            "Not identified",
+            "Present",
+            "Cannot be determined"
+        ])}
+
+        ${selectField("Perineural invasion (optional)", "thPerineuralInvasion", [
+            "Not identified",
+            "Present",
+            "Cannot be determined"
+        ])}
+
+        ${selectField("Extrathyroidal extension", "thETE", [
+            "Not identified",
+            "Present, microscopic strap muscle invasion only, without clinical/macroscopic evidence",
+            "Present, clinical/macroscopic and histologically confirmed: strap muscles only (pT3b)",
+            "Present, clinical/macroscopic and histologically confirmed: subcutaneous soft tissue, larynx, trachea, esophagus or recurrent laryngeal nerve (pT4a)",
+            "Present, clinical/macroscopic and histologically confirmed: prevertebral fascia or encasing carotid artery/mediastinal vessels (pT4b)",
+            "Margins involved, no microscopic ETE and no clinical/macroscopic evidence",
+            "Margins involved, no microscopic/macroscopic ETE, but clinical/radiologic evidence present",
+            "Margins involved, no microscopic/macroscopic ETE, and clinical/radiologic information unavailable",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Specify or explain extrathyroidal extension", "thETEExplain")}
+        ${textField("Tumor comment", "thTumorComment")}
+
+        <hr>
+        <h4>6. Margin Status</h4>
+
+        ${selectField("Margin status", "thMarginStatus", [
+            "All margins negative for carcinoma",
+            "Carcinoma present at margin",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${selectField("Distance from invasive carcinoma to closest margin", "thMarginDistanceType", [
+            "Exact distance",
+            "At least",
+            "Less than 1 mm",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Closest margin distance (mm)", "thMarginDistance")}
+        ${textField("Specify involved margin(s)", "thMarginInvolved")}
+        ${textField("Specify other margin finding or explanation", "thMarginOther")}
+        ${textField("Margin comment", "thMarginComment")}
+
+        <hr>
+        <h4>7. Regional Lymph Nodes</h4>
+
+        ${selectField("Regional lymph node status", "thNodeStatus", [
+            "Not applicable — no regional lymph nodes submitted or found",
+            "Regional lymph nodes present — all negative for tumor",
+            "Tumor present in regional lymph node(s)",
+            "Other",
+            "Cannot be determined"
+        ])}
+
+        ${selectField("Number of lymph nodes with tumor", "thPositiveNodesType", [
+            "Exact number",
+            "At least",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Number of positive lymph nodes", "thPositiveNodes")}
+        ${textField("Other number of positive nodes / explanation", "thPositiveNodesOther")}
+
+        ${checkboxField("Nodal levels involved (select all that apply)", "thNodesInvolved", [
+            "Level VI — central compartment",
+            "Level VII — superior mediastinal",
+            "Right lateral level I",
+            "Right lateral level II",
+            "Right lateral level III",
+            "Right lateral level IV",
+            "Right lateral level V",
+            "Left lateral level I",
+            "Left lateral level II",
+            "Left lateral level III",
+            "Left lateral level IV",
+            "Left lateral level V",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Specify other involved nodal level", "thNodesInvolvedOther")}
+
+        ${selectField("Size of largest metastatic deposit", "thMetastaticDepositType", [
+            "Exact size",
+            "At least",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Largest metastatic deposit size (cm)", "thMetastaticDepositSize")}
+        ${textField("Other metastatic deposit size / explanation", "thMetastaticDepositOther")}
+
+        ${selectField("Extranodal extension (ENE)", "thENE", [
+            "Not identified",
+            "Present",
+            "Cannot be determined"
+        ])}
+
+        ${selectField("Number of lymph nodes examined", "thNodesExaminedType", [
+            "Exact number",
+            "At least",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Number of lymph nodes examined", "thNodesExamined")}
+        ${textField("Other number of nodes examined / explanation", "thNodesExaminedOther")}
+
+        ${checkboxField("Nodal levels examined (select all that apply)", "thNodesExaminedLevels", [
+            "Level VI — central compartment",
+            "Level VII — superior mediastinal",
+            "Right lateral level I",
+            "Right lateral level II",
+            "Right lateral level III",
+            "Right lateral level IV",
+            "Right lateral level V",
+            "Left lateral level I",
+            "Left lateral level II",
+            "Left lateral level III",
+            "Left lateral level IV",
+            "Left lateral level V",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Specify other examined nodal level", "thNodesExaminedOtherLevel")}
+        ${textField("Regional lymph node comment", "thNodeComment")}
+
+        <hr>
+        <h4>8. Distant Metastasis</h4>
+
+        ${checkboxField("Distant site(s) involved, if applicable", "thDistantMetastasis", [
+            "Not applicable",
+            "Lung",
+            "Bone",
+            "Other",
+            "Cannot be determined"
+        ])}
+        ${textField("Specify distant metastatic sites/details", "thDistantMetastasisDetails")}
+
+        <hr>
+        <h4>9. pTNM Classification (AJCC 8th Edition)</h4>
+
+        <p><strong>Important:</strong> Select the applicable category based on the available pathological information. The system does not calculate or assign stage.</p>
+
+        ${selectField("Modified classification", "thModifiedClassification", [
+            "Not applicable",
+            "y — post-neoadjuvant therapy",
+            "r — recurrence"
+        ])}
+
+        <h4>pT Category — Malignant Follicular Cell-Derived Tumors</h4>
+        ${selectField("Follicular cell-derived pT category", "thPTFollicular", [
+            "pT not assigned",
+            "pT0 — no evidence of primary tumor",
+            "pT1a — tumor ≤1 cm, limited to thyroid",
+            "pT1b — tumor >1 cm and ≤2 cm, limited to thyroid",
+            "pT1 — subcategory cannot be determined",
+            "pT2 — tumor >2 cm and ≤4 cm, limited to thyroid",
+            "pT3a — tumor >4 cm, limited to thyroid",
+            "pT3b — gross ETE invading only strap muscles",
+            "pT3 — subcategory cannot be determined",
+            "pT4a — gross ETE into subcutaneous soft tissue, larynx, trachea, esophagus or recurrent laryngeal nerve",
+            "pT4b — gross ETE into prevertebral fascia or encasing carotid artery/mediastinal vessels",
+            "pT4 — subcategory cannot be determined"
+        ])}
+
+        <h4>pT Category — Medullary Thyroid Carcinoma</h4>
+        ${selectField("Medullary carcinoma pT category", "thPTMedullary", [
+            "pT not assigned",
+            "pT0 — no evidence of primary tumor",
+            "pT1a — tumor ≤1 cm, limited to thyroid",
+            "pT1b — tumor >1 cm and ≤2 cm, limited to thyroid",
+            "pT1 — subcategory cannot be determined",
+            "pT2 — tumor >2 cm and ≤4 cm, limited to thyroid",
+            "pT3a — tumor >4 cm, limited to thyroid",
+            "pT3b — any size with gross ETE invading only strap muscles",
+            "pT3 — subcategory cannot be determined",
+            "pT4a — gross ETE into nearby neck tissues",
+            "pT4b — gross ETE into prevertebral fascia or encasing carotid artery/mediastinal vessels",
+            "pT4 — subcategory cannot be determined"
+        ])}
+
+        ${selectField("T suffix", "thTSuffix", [
+            "Not applicable",
+            "(m) — multiple primary synchronous tumors in a single organ"
+        ])}
+
+        ${selectField("pN category", "thPN", [
+            "pN not assigned — no nodes submitted or found",
+            "pN not assigned — cannot be determined",
+            "pN0a — one or more cytologically or histologically confirmed benign lymph nodes",
+            "pN0 — subcategory cannot be determined",
+            "pN1a — metastasis to level VI or VII lymph nodes",
+            "pN1b — metastasis to lateral neck levels I–V or retropharyngeal lymph nodes",
+            "pN1 — subcategory cannot be determined"
+        ])}
+
+        ${selectField("pM category (only if pathologically confirmed)", "thPM", [
+            "Not applicable — cannot be determined from submitted specimens",
+            "pM1 — distant metastasis"
+        ])}
+
+        <hr>
+        <h4>10. Additional Findings (Optional)</h4>
+
+        ${checkboxField("Additional findings (select all that apply)", "thAdditionalFindings", [
+            "None identified",
+            "Follicular adenoma",
+            "Follicular adenoma with papillary architecture",
+            "Oncocytic adenoma",
+            "Follicular nodular disease",
+            "Diffuse hyperplasia (Graves' disease)",
+            "Thyroiditis",
+            "Parathyroid gland(s) present",
+            "C-cell hyperplasia",
+            "Other"
+        ])}
+        ${textField("Specify thyroiditis type", "thThyroiditisType")}
+        ${selectField("Number of parathyroid glands", "thParathyroidNumber", [
+            "1",
+            "2",
+            "3",
+            "4",
+            "Greater than 4"
+        ])}
+        ${textField("Specify number if greater than 4", "thParathyroidNumberOther")}
+
+        ${checkboxField("Parathyroid gland location(s)", "thParathyroidLocation", [
+            "Left superior",
+            "Left inferior",
+            "Right superior",
+            "Right inferior",
+            "Other"
+        ])}
+        ${textField("Specify other parathyroid location", "thParathyroidLocationOther")}
+
+        ${checkboxField("Parathyroid gland findings", "thParathyroidFindings", [
+            "Within normal limits",
+            "Hypercellular",
+            "Other"
+        ])}
+        ${textField("Specify other parathyroid finding", "thParathyroidFindingsOther")}
+        ${textField("Specify C-cell hyperplasia type and focality", "thCCellHyperplasia")}
+        ${textField("Specify other additional findings", "thAdditionalOther")}
+
+        <hr>
+        <h4>11. Special Studies and Comments</h4>
+
+        <p>For molecular and other cancer biomarker testing, use the separate CAP Thyroid Biomarker Template. List pending biomarker studies in the comments.</p>
+
+        ${textField("Comments, including pending biomarker studies", "thComments")}
+
+        <hr>
+        <p><strong>Reporting reminder:</strong> For medullary thyroid carcinoma, use a separate synoptic report. Ki-67 labeling index is required for medullary thyroid carcinoma and the medullary component of mixed tumors.</p>
+
+        
+    `;
+}
+
+
+
+</script>
+
+</body>
+</html>
