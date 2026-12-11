@@ -65,11 +65,19 @@ function getValue(id) {
     return document.getElementById(id).value.trim();
 }
 
+
 // 3. BUILD THE REPORT TEXT
 
 function generateReport() {
 
     const sections = [];
+    const colWidth = 42; // Adjust width if longer names wrap
+    // Helper to format left and right columns evenly
+  const formatRow = (leftLabel, leftVal, rightLabel, rightVal) => {
+    const leftText = `${leftLabel}: ${leftVal || "Not entered"}`;
+    const rightText = `${rightLabel}: ${rightVal || "Not entered"}`;
+    return leftText.padEnd(colWidth, " ") + "| " + rightText;
+  };
 
     sections.push("SURGICAL PATHOLOGY REPORT");
     sections.push("=".repeat(55));
@@ -125,7 +133,6 @@ const microscopicText = document
 
 sections.push(microscopicText || "Not entered");
 
-
     sections.push("\nFINAL DIAGNOSIS");
     sections.push(getValue("finalDiagnosis") || "Not entered");
 
@@ -136,6 +143,8 @@ sections.push(microscopicText || "Not entered");
 
     return sections.join("\n");
 }
+
+
 
 // 4. UPDATE REPORT VIEW
 // Refresh only when the user has opened Report View.
@@ -148,10 +157,149 @@ function updatePreview() {
     }
 }
 
-function updateReportViewContent() {
-    document.getElementById("reportPreview").textContent =
-        generateReport();
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 }
+
+function getPreviewValue(id) {
+    const element = document.getElementById(id);
+    return element ? element.value.trim() : "";
+}
+
+function createReportSection(title, content) {
+
+    return `
+        <section class="printed-section">
+            <h3>${escapeHTML(title)}</h3>
+            <div class="printed-content">${escapeHTML(content || "Not entered").replace(/\n/g, "<br>")}</div>
+        </section>
+    `;
+}
+
+
+function updateReportViewContent() {
+
+    const institution =
+        getPreviewValue("institution") || "HOSPITAL / INSTITUTION";
+
+    const patientFields = [
+        ["Patient Name", getPreviewValue("patientName")],
+        ["Age", getPreviewValue("age")],
+        ["Sex", getPreviewValue("sex")],
+        ["Medical Registration No.", getPreviewValue("patientId")],
+        ["Specimen ID / Accession No.", getPreviewValue("specimenNumber")],
+        ["Report Date", getPreviewValue("reportDate")],
+        ["Requesting Clinician", getPreviewValue("requestingDoctor")],
+        ["Institution", institution]
+    ];
+
+    const patientHTML = patientFields.map(([label, value]) => `
+        <div class="printed-field">
+            <strong>${escapeHTML(label)}</strong>
+            <span>${escapeHTML(value || "Not entered")}</span>
+        </div>
+    `).join("");
+
+    const clinical = getPreviewValue("clinicalInformation");
+    const specimen = getPreviewValue("specimenType");
+    const gross = getPreviewValue("grossDescription");
+    const diagnosis = getPreviewValue("finalDiagnosis");
+    const comments = getPreviewValue("comments");
+
+    // Preserve the existing microscopic editor formatting,
+    // including the inserted CAP synoptic report.
+    const microscopicElement =
+        document.getElementById("microscopicDescription");
+
+    const microscopicHTML = microscopicElement.innerHTML.trim();
+
+    const reportHTML = `
+
+        <article class="a4-report">
+
+            <header class="printed-header">
+
+                <h1>${escapeHTML(institution)}</h1>
+
+                <h2>DEPARTMENT OF PATHOLOGY</h2>
+
+                <div class="printed-divider"></div>
+
+                <h2 class="report-title">
+                    SURGICAL PATHOLOGY REPORT
+                </h2>
+
+            </header>
+
+            <section class="printed-patient-info">
+
+                <h3> PATIENT AND SPECIMEN INFORMATION </h3>
+
+                <div class="printed-patient-grid">
+                    ${patientHTML}
+                </div>
+
+            </section>
+
+            ${createReportSection("CLINICAL INFORMATION", clinical)}
+
+            ${createReportSection("SPECIMEN / PROCEDURE", specimen)}
+
+            ${createReportSection("GROSS DESCRIPTION", gross)}
+
+            <section class="printed-section">
+
+                <h3>MICROSCOPIC DESCRIPTION</h3>
+
+                <div class="printed-content microscopic-print">
+                    ${microscopicHTML || "Not entered"}
+                </div>
+
+            </section>
+
+            <section class="printed-diagnosis">
+
+                <h3>FINAL DIAGNOSIS</h3>
+
+                <div class="diagnosis-content">
+                    ${escapeHTML(diagnosis || "Not entered").replace(/\n/g, "<br>")}
+                </div>
+
+            </section>
+
+            ${comments ? createReportSection("COMMENTS", comments) : ""}
+
+            <footer class="printed-footer">
+
+                <div>
+                    <strong>Reporting Pathologist</strong>
+                    <p>____________________________</p>
+                </div>
+
+                <div>
+                    <strong>Signature</strong>
+                    <p>____________________________</p>
+                </div>
+
+            </footer>
+
+            <div class="end-report">
+                END OF REPORT
+            </div>
+
+        </article>
+    `;
+
+    document.getElementById("reportPreview").innerHTML = reportHTML;
+}
+
 
 function viewReport() {
     updateReportViewContent();

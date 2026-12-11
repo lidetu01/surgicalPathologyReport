@@ -26,50 +26,56 @@
         <h2 class="section-heading">1. Patient Information</h2>
 
         <div class="form-grid">
-            <div class="field">
-                <label for="patientName">Patient name</label>
-                <input id="patientName" placeholder="Patient full name">
-            </div>
 
-            <div class="field">
-                <label for="patientId">Patient / Hospital ID</label>
-                <input id="patientId" placeholder="Patient ID">
-            </div>
+            <div class="patient-info" id="patient_first">
+                    <div class="field">
+                        <label for="patientName">Patient name</label>
+                        <input id="patientName" placeholder="Patient full name">
+                    </div>
 
-            <div class="field">
-                <label for="age">Age</label>
-                <input id="age" placeholder="Age">
-            </div>
+                    <div class="field">
+                        <label for="age">Age</label>
+                        <input id="age" placeholder="Age">
+                    </div>
 
-            <div class="field">
-                <label for="sex">Sex</label>
-                <select id="sex">
-                    <option value="">Select</option>
-                    <option>Female</option>
-                    <option>Male</option>
-                    <option>Other</option>
-                </select>
-            </div>
+                    <div class="field">
+                        <label for="sex">Sex</label>
+                        <select id="sex">
+                            <option value="">Select</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            
+                        </select>
+                    </div>
 
-            <div class="field">
-                <label for="specimenNumber">Specimen / Accession number</label>
-                <input id="specimenNumber" placeholder="e.g. SP-2026-001">
-            </div>
+                    <div class="field">
+                        <label for="patientId">Medical Registration No.</label>
+                        <input id="patientId" placeholder="Patient ID">
+                    </div>            
+                </div>
+            
+            <div class="patient-info">
+                <div class="field">
+                    <label for="specimenNumber">Specimen ID/ Accession number</label>
+                    <input id="specimenNumber" placeholder="e.g. SP-2026-001">
+                </div>
 
-            <div class="field">
-                <label for="reportDate">Report date</label>
-                <input id="reportDate" type="date">
-            </div>
+                <div class="field">
+                    <label for="reportDate">Report date</label>
+                    <input id="reportDate" type="date">
+                </div>
 
-            <div class="field">
-                <label for="requestingDoctor">Requesting clinician</label>
-                <input id="requestingDoctor" placeholder="Clinician name">
-            </div>
+                <div class="field">
+                    <label for="requestingDoctor">Requesting clinician</label>
+                    <input id="requestingDoctor" placeholder="Clinician name">
+                </div>
 
-            <div class="field">
-                <label for="institution">Institution / Hospital</label>
-                <input id="institution" placeholder="Hospital name">
-            </div>
+                <div class="field">
+                    <label for="institution">Institution / Hospital</label>
+                    <input id="institution" placeholder="Hospital name">
+                </div>
+            </div>    
+
         </div>
     </section>
 
@@ -108,7 +114,7 @@
 <section class="panel">
 
     <div class="microscopic-header">
-        <h2 class="section-heading">4. Microscopic Description</h2>
+        <h2 id="" class="section-heading">4. Microscopic Description</h2>
 
         <button type="button"
                 class="primary-btn synoptic-button"
