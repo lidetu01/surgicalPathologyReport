@@ -445,6 +445,10 @@ function openReportInNewTab(autoPrint = false) {
 
             <link rel="stylesheet" href="css/styles.css">
 
+            <script 
+                src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js">
+            <\/script>
+
             <style>
                 body {
                     margin: 0;
@@ -503,17 +507,63 @@ function openReportInNewTab(autoPrint = false) {
 
             ${reportHTML}
 
+            
             <script>
+                // PRINT REPORT
                 function printReportPDF() {
                     document.title = ${JSON.stringify(reportTitle)};
                     window.print();
                 }
 
-                function downloadReportPDF() {
-                    document.title = ${JSON.stringify(reportTitle)};
-                    window.print();
+                // DOWNLOAD PDF DIRECTLY
+                async function downloadReportPDF() {
+
+                    if (typeof html2pdf === "undefined") {
+                        alert("PDF library could not load. Check your internet connection.");
+                        return;
+                    }
+
+                    const reportElement =
+                        document.querySelector(".a4-report");
+
+                    if (!reportElement) {
+                        alert("A4 report element not found.");
+                        return;
+                    }
+
+                    try {
+                        await html2pdf()
+                            .set({
+                                filename: ${JSON.stringify(reportTitle + ".pdf")},
+                                margin: 0,
+                                image: {
+                                    type: "jpeg",
+                                    quality: 0.98
+                                },
+                                html2canvas: {
+                                    scale: 2,
+                                    useCORS: true,
+                                    backgroundColor: "#ffffff"
+                                },
+                                jsPDF: {
+                                    unit: "mm",
+                                    format: "a4",
+                                    orientation: "portrait"
+                                },
+                                pagebreak: {
+                                    mode: ["css", "legacy"]
+                                }
+                            })
+                            .from(reportElement)
+                            .save();
+
+                    } catch (error) {
+                        console.error("PDF generation error:", error);
+                        alert("PDF generation failed. Please try again.");
+                    }
                 }
             <\/script>
+
 
         </body>
         </html>
