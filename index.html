@@ -22,62 +22,62 @@
 <main class="editor-column">
 
     <!-- PATIENT INFORMATION -->
+    
+<!-- PATIENT INFORMATION -->
     <section class="panel">
         <h2 class="section-heading">1. Patient Information</h2>
 
-        <div class="form-grid">
+        <div class="patient-info-grid">
 
-            <div class="patient-info" id="patient_first">
-                    <div class="field">
-                        <label for="patientName">Patient name</label>
-                        <input id="patientName" placeholder="Patient full name">
-                    </div>
+            <!-- 1. Patient Name -->
+            <div class="field">
+                <label for="patientName">Patient Name</label>
+                <input id="patientName" placeholder="Patient full name">
+            </div>
 
-                    <div class="field">
-                        <label for="age">Age</label>
-                        <input id="age" placeholder="Age">
-                    </div>
-
-                    <div class="field">
-                        <label for="sex">Sex</label>
-                        <select id="sex">
-                            <option value="">Select</option>
-                            <option>Female</option>
-                            <option>Male</option>
-                            
-                        </select>
-                    </div>
-
-                    <div class="field">
-                        <label for="patientId">Medical Registration No.</label>
-                        <input id="patientId" placeholder="Patient ID">
-                    </div>            
+            <!-- 2. Age / Sex -->
+            <div class="field">
+                <label>Age / Sex</label>
+                <div class="age-sex-group">
+                    <input id="age" placeholder="Age">
+                    <select id="sex">
+                        <option value="">Sex</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                    </select>
                 </div>
-            
-            <div class="patient-info">
-                <div class="field">
-                    <label for="specimenNumber">Specimen ID/ Accession number</label>
-                    <input id="specimenNumber" placeholder="e.g. SP-2026-001">
-                </div>
+            </div>
 
-                <div class="field">
-                    <label for="reportDate">Report date</label>
-                    <input id="reportDate" type="date">
-                </div>
+            <!-- 3. Specimen Number -->
+            <div class="field">
+                <label for="specimenNumber">Specimen ID / Accession No.</label>
+                <input id="specimenNumber" placeholder="e.g. SP-2026-001">
+            </div>
 
-                <div class="field">
-                    <label for="requestingDoctor">Requesting clinician</label>
-                    <input id="requestingDoctor" placeholder="Clinician name">
-                </div>
+            <!-- 4. Medical Registration Number -->
+            <div class="field">
+                <label for="patientId">Medical Registration No.</label>
+                <input id="patientId" placeholder="Patient ID">
+            </div>
 
-                <div class="field">
-                    <label for="institution">Institution / Hospital</label>
-                    <input id="institution" placeholder="Hospital name">
-                </div>
-            </div>    
+            <!-- 5. Requesting Clinician / Institution -->
+            <div class="field">
+                <label for="requestingDoctor">Requesting Clinician / Institution</label>
+                <input
+                    id="requestingDoctor"
+                    placeholder="Doctor or hospital name"
+                >
+            </div>
+
+            <!-- 6. Report Date -->
+            <div class="field">
+                <label for="reportDate">Report Date</label>
+                <input id="reportDate" type="date">
+            </div>
 
         </div>
     </section>
+
 
     <!-- SPECIMEN INFORMATION -->
     <section class="panel">
@@ -102,7 +102,7 @@
 
         <div class="field">
             <label for="grossDescription">Gross findings</label>
-            <textarea id="grossDescription" class="large"
+            <textarea id="grossDescription" 
                 placeholder="Describe specimen dimensions, orientation, external surface, cut surface, tumor size, distance from margins, lymph nodes, and submitted sections..."></textarea>
         </div>
 
@@ -179,7 +179,7 @@
 
         <div class="field">
             <label for="finalDiagnosis">Pathologic diagnosis</label>
-            <textarea id="finalDiagnosis" class="large"
+            <textarea id="finalDiagnosis" 
                 placeholder="Enter the final diagnosis. Include specimen/site, procedure, histologic type, grade, and other relevant diagnostic findings..."></textarea>
         </div>
 
@@ -213,9 +213,8 @@
                 View report
             </button>
 
-            <button type="button" class="secondary-btn" onclick="printReport()">
-                Print report
-            </button>
+            
+
         </div>
 
         <div id="status" class="status"></div>

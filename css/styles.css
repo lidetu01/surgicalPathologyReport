@@ -62,18 +62,55 @@ header p {
     border-bottom: 1px solid var(--border);
 }
 
-.form-grid {
+/* Patient Information: 3 columns x 2 rows */
+.patient-info-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 13px;
-    border:2px solid var(--primary);
-}
-#patient_first{
-    border-right: 2px solid var(--primary);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 15px;
+    
 }
 
-.patient-info{
-    padding: 10px;
+/* Patient information fields only */
+.patient-info-grid .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+/* Labels inside patient information */
+.patient-info-grid label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* Age and Sex side by side */
+.age-sex-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.patient-info-grid input,
+.patient-info-grid select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Responsive layout */
+@media screen and (max-width: 700px) {
+    .patient-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .patient-info-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .field {
@@ -93,15 +130,28 @@ label {
 }
 
 input, select, textarea {
-    field-sizing: content;
-    min-width: 100px;
-    max-width:100%;
-    border: 1px solid #c9c3ce;
-    border-radius: 5px;
-    padding: 10px;
-    font: inherit;
-    color: var(--text);
-    background: white;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 10px 12px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #263445;
+
+    background-color: #ffffff;
+
+    border: 1px solid #cbd3dc;
+    border-radius: 6px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
 input:focus, select:focus, textarea:focus {
@@ -109,10 +159,26 @@ input:focus, select:focus, textarea:focus {
     border-color: var(--secondary);
 }
 
+/* Hover */
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #8c9daf;
+}
+
 textarea {
-    min-height: 115px;
+    min-height: 100px;
     resize: vertical;
     line-height: 1.5;
+}
+
+/* Labels */
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #344456;
 }
 
 textarea.large {
@@ -372,43 +438,6 @@ footer {
     }
 }
 
-@media print {
-    body {
-        background: white;
-    }
-
-    header, footer, .editor-column > .panel:not(.report-view-panel),
-    .report-view-toolbar, #status {
-        display: none !important;
-    }
-
-    .container {
-        display: block;
-        max-width: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .editor-column {
-        display: block;
-    }
-
-    .report-view-panel,
-    .report-view-panel .panel {
-        display: block !important;
-        border: none;
-        padding: 0;
-        margin: 0;
-        box-shadow: none;
-    }
-
-    .preview {
-        border: none;
-        padding: 0;
-        min-height: 0;
-        font-size: 12pt;
-    }
-}
 
 
 /* =========================================
@@ -440,11 +469,29 @@ footer {
     box-shadow: 0 2px 12px rgba(0,0,0,0.15);
 }
 
-/* REPORT HEADER */
+/* PRINTED HOSPITAL HEADER */
 
 .printed-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
     text-align: center;
     margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333;
+}
+
+.hospital-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.printed-header-text {
+    flex: 1;
+    text-align: center;
 }
 
 .printed-header h1 {
@@ -458,6 +505,16 @@ footer {
     font-size: 12pt;
     margin: 4px 0;
 }
+
+.printed-divider {
+    display: none;
+}
+
+.report-title {
+    font-size: 15pt !important;
+    margin-top: 15px !important;
+}
+
 
 .printed-divider {
     border-top: 2px solid #333;
@@ -484,7 +541,7 @@ footer {
 
 .printed-patient-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border: 1px solid #777;
 }
 
@@ -561,22 +618,89 @@ footer {
 
 /* SIGNATURE */
 
+/* PATHOLOGIST SIGNATURE BLOCK */
+
 .printed-footer {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
     gap: 20px;
-    margin-top: 55px;
+    margin-top: 45px;
+    padding-top: 15px;
     break-inside: avoid;
+    page-break-inside: avoid;
 }
 
-.printed-footer p {
-    margin-top: 18px;
+.pathologist-details {
+    text-align: left;
+    align-self: end;
+    
 }
+
+.reponsible-pathologist{
+     border-bottom: 1px solid #333;
+     width: fit-content;
+  }
+
+.pathologist-name {
+    display: block;
+    font-weight: bold;
+    font-size: 12pt;
+    margin-bottom: 5px;
+   
+}
+
+.pathologist-title {
+    display: block;
+    font-size: 10pt;
+}
+
+.signature-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    text-align: center;
+}
+
+.signature-image {
+    display: block;
+    width: 180px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 5px;
+}
+
+.signature-date {
+    font-size: 10pt;
+    margin-top: 5px;
+    border-top: 1px solid #333;
+}
+
+.printed-footer {
+    position: relative;
+}
+
+.personal-seal {
+    position: absolute;
+    width: 125px;
+    height: auto;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) rotate(-35deg);
+
+    z-index: 10;
+    object-fit: contain;
+    pointer-events: none;
+}
+
 
 .end-report {
     text-align: center;
     font-size: 9pt;
-    margin-top: 30px;
+    margin-top: 15px;
     color: #666;
     letter-spacing: 1px;
 }
@@ -602,7 +726,14 @@ footer {
 
 @page {
     size: A4;
-    margin: 0;
+    margin: 18mm 18mm 20mm 18mm;
+
+    @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: Arial, sans-serif;
+        font-size: 9pt;
+        color: #555;
+    }
 }
 
 @media print {
@@ -614,7 +745,9 @@ footer {
         background: white !important;
     }
 
-    header,
+    /* Hide the editor and screen controls */
+
+    body > header,
     body > footer,
     .editor-column > .panel:not(.report-view-panel),
     .report-view-toolbar,
@@ -642,38 +775,61 @@ footer {
         background: white !important;
     }
 
+    /* Let the browser paginate the report naturally */
+
     .a4-report {
-        width: 210mm !important;
-        min-height: 297mm;
+        width: auto !important;
+        min-height: 0 !important;
         margin: 0 !important;
-        padding: 19mm 20mm !important;
+        padding: 0 !important;
         box-shadow: none !important;
+        background: white !important;
+        font-family: "Times New Roman", serif;
         font-size: 11pt;
+        line-height: 1.45;
+    }
+
+    .printed-header {
+        display: flex !important;
+        break-after: avoid;
+        page-break-after: avoid;
     }
 
     .printed-section,
     .printed-patient-info {
         break-inside: auto;
+        page-break-inside: auto;
     }
 
     .printed-field,
     .printed-diagnosis,
-    .printed-footer {
+    .printed-footer,
+    .microscopic-print p,
+    .microscopic-print .synoptic-field {
         break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .printed-content {
+        overflow-wrap: anywhere;
+        word-wrap: break-word;
+    }
+
+    .microscopic-print {
+        white-space: normal;
+    }
+
+    .printed-footer {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hospital-logo {
+        display: block !important;
     }
 
     * {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-    }
-}
-
-@media print {
-    .printed-header {
-        display: block !important;
-    }
-
-    .printed-footer {
-        display: flex !important;
     }
 }

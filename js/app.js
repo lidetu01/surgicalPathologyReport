@@ -71,58 +71,50 @@ function getValue(id) {
 function generateReport() {
 
     const sections = [];
-    const colWidth = 42; // Adjust width if longer names wrap
-    // Helper to format left and right columns evenly
-  const formatRow = (leftLabel, leftVal, rightLabel, rightVal) => {
-    const leftText = `${leftLabel}: ${leftVal || "Not entered"}`;
-    const rightText = `${rightLabel}: ${rightVal || "Not entered"}`;
-    return leftText.padEnd(colWidth, " ") + "| " + rightText;
-  };
-
     sections.push("SURGICAL PATHOLOGY REPORT");
     sections.push("=".repeat(55));
 
     sections.push(
-        "Patient name: " + (getValue("patientName") || "Not entered")
+        "Patient name: " + (getValue("patientName"))
     );
 
     sections.push(
-        "Patient ID: " + (getValue("patientId") || "Not entered")
+        "Patient ID: " + (getValue("patientId"))
     );
 
     sections.push(
         "Age / Sex: " +
-        (getValue("age") || "Not entered") + " / " +
-        (getValue("sex") || "Not entered")
+        (getValue("age") ) + " / " +
+        (getValue("sex") )
     );
 
     sections.push(
         "Specimen number: " +
-        (getValue("specimenNumber") || "Not entered")
+        (getValue("specimenNumber") )
     );
 
     sections.push(
-        "Report date: " + (getValue("reportDate") || "Not entered")
+        "Report date: " + (getValue("reportDate") )
     );
 
     sections.push(
         "Requesting clinician: " +
-        (getValue("requestingDoctor") || "Not entered")
+        (getValue("requestingDoctor") )
     );
 
     sections.push(
-        "Institution: " + (getValue("institution") || "Not entered")
+        "Institution: " + (getValue("institution") )
     );
 
     sections.push("\nCLINICAL INFORMATION");
-    sections.push(getValue("clinicalInformation") || "Not entered");
+    sections.push(getValue("clinicalInformation") );
 
     sections.push("\nSPECIMEN");
-    sections.push(getValue("specimenType") || "Not entered");
+    sections.push(getValue("specimenType") );
 
     
 sections.push("\nGROSS DESCRIPTION");
-sections.push(getValue("grossDescription") || "Not entered");
+sections.push(getValue("grossDescription") );
 
 sections.push("\nMICROSCOPIC DESCRIPTION");
 
@@ -131,10 +123,10 @@ const microscopicText = document
     .innerText
     .trim();
 
-sections.push(microscopicText || "Not entered");
+sections.push(microscopicText );
 
     sections.push("\nFINAL DIAGNOSIS");
-    sections.push(getValue("finalDiagnosis") || "Not entered");
+    sections.push(getValue("finalDiagnosis") );
 
     if (getValue("comments")) {
         sections.push("\nCOMMENTS");
@@ -173,12 +165,38 @@ function getPreviewValue(id) {
     return element ? element.value.trim() : "";
 }
 
+// AUTOMATIC REPORT DATE
+
+function getTodayISODate() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+// Convert YYYY-MM-DD to DD/MM/YYYY
+
+function formatDateForDisplay(dateValue) {
+    if (!dateValue) {
+        dateValue = getTodayISODate();
+    }
+
+    const [year, month, day] = dateValue.split("-");
+
+    return `${day}/${month}/${year}`;
+}
+
+
 function createReportSection(title, content) {
 
     return `
         <section class="printed-section">
             <h3>${escapeHTML(title)}</h3>
-            <div class="printed-content">${escapeHTML(content || "Not entered").replace(/\n/g, "<br>")}</div>
+            <div class="printed-content">${escapeHTML(content ).replace(/\n/g, "<br>")}</div>
         </section>
     `;
 }
@@ -186,32 +204,51 @@ function createReportSection(title, content) {
 
 function updateReportViewContent() {
 
-    const institution =
-        getPreviewValue("institution") || "HOSPITAL / INSTITUTION";
 
-    const patientFields = [
-        ["Patient Name", getPreviewValue("patientName")],
-        ["Age", getPreviewValue("age")],
-        ["Sex", getPreviewValue("sex")],
-        ["Medical Registration No.", getPreviewValue("patientId")],
-        ["Specimen ID / Accession No.", getPreviewValue("specimenNumber")],
-        ["Report Date", getPreviewValue("reportDate")],
-        ["Requesting Clinician", getPreviewValue("requestingDoctor")],
-        ["Institution", institution]
-    ];
+        const institution =
+            getPreviewValue("institution");
 
-    const patientHTML = patientFields.map(([label, value]) => `
-        <div class="printed-field">
-            <strong>${escapeHTML(label)}</strong>
-            <span>${escapeHTML(value || "Not entered")}</span>
-        </div>
-    `).join("");
+        const age = getPreviewValue("age");
+        const sex = getPreviewValue("sex");
 
-    const clinical = getPreviewValue("clinicalInformation");
-    const specimen = getPreviewValue("specimenType");
-    const gross = getPreviewValue("grossDescription");
-    const diagnosis = getPreviewValue("finalDiagnosis");
-    const comments = getPreviewValue("comments");
+        const ageSex = [age, sex]
+            .filter(value => value !== "")
+            .join(" / ");
+
+        const clinician = getPreviewValue("requestingDoctor");
+
+        const clinicianInstitution = [
+            clinician,
+            institution
+        ]
+            .filter(value => value !== "")
+            .join(" / ");
+
+        const patientFields = [
+            ["Patient Name", getPreviewValue("patientName")],
+            ["Age / Sex", ageSex],
+            ["Medical Registration No.", getPreviewValue("patientId")],
+            ["Specimen ID / Accession No.", getPreviewValue("specimenNumber")],
+            ["Requesting Clinician / Institution", clinicianInstitution],
+            ["Report Date", getPreviewValue("reportDate")]
+        ];
+
+
+        const patientHTML = patientFields.map(([label, value]) => `
+            <div class="printed-field">
+                <strong>${escapeHTML(label)}</strong>
+                <span>${escapeHTML(value)}</span>
+            </div>
+        `).join("");
+
+        const clinical = getPreviewValue("clinicalInformation");
+        const specimen = getPreviewValue("specimenType");
+        const gross = getPreviewValue("grossDescription");
+        const diagnosis = getPreviewValue("finalDiagnosis");
+        const comments = getPreviewValue("comments");
+        const signatureDate = formatDateForDisplay(
+        getPreviewValue("reportDate") || getTodayISODate());
+
 
     // Preserve the existing microscopic editor formatting,
     // including the inserted CAP synoptic report.
@@ -226,17 +263,27 @@ function updateReportViewContent() {
 
             <header class="printed-header">
 
-                <h1>${escapeHTML(institution)}</h1>
+                <img
+                    src="images/hospital-logo.png"
+                    alt="Hospital Logo"
+                    class="hospital-logo"
+                    onerror="this.style.display='none'"
+                >
 
-                <h2>DEPARTMENT OF PATHOLOGY</h2>
+                <div class="printed-header-text">
 
-                <div class="printed-divider"></div>
+                    <h1>${escapeHTML(institution)}</h1>
 
-                <h2 class="report-title">
-                    SURGICAL PATHOLOGY REPORT
-                </h2>
+                    <h2>DEPARTMENT OF PATHOLOGY</h2>
+
+                    <h2 class="report-title">
+                        SURGICAL PATHOLOGY REPORT
+                    </h2>
+
+                </div>
 
             </header>
+
 
             <section class="printed-patient-info">
 
@@ -259,7 +306,7 @@ function updateReportViewContent() {
                 <h3>MICROSCOPIC DESCRIPTION</h3>
 
                 <div class="printed-content microscopic-print">
-                    ${microscopicHTML || "Not entered"}
+                    ${microscopicHTML}
                 </div>
 
             </section>
@@ -269,7 +316,7 @@ function updateReportViewContent() {
                 <h3>FINAL DIAGNOSIS</h3>
 
                 <div class="diagnosis-content">
-                    ${escapeHTML(diagnosis || "Not entered").replace(/\n/g, "<br>")}
+                    ${escapeHTML(diagnosis).replace(/\n/g, "<br>")}
                 </div>
 
             </section>
@@ -278,17 +325,47 @@ function updateReportViewContent() {
 
             <footer class="printed-footer">
 
-                <div>
-                    <strong>Reporting Pathologist</strong>
-                    <p>____________________________</p>
+                <!-- LEFT: PATHOLOGIST NAME AND CREDENTIALS -->
+
+                <div class="pathologist-details">
+                    <p class="reponsible-pathologist">Reporting Pathologist</p>
+
+                        <span class="pathologist-name">
+                            <b> Dr. Lidetu Temeche, MD </b>
+                        </span>
+
+                        <span class="pathologist-title">
+                            Anatomic Pathologist
+                        </span>
+
                 </div>
 
-                <div>
-                    <strong>Signature</strong>
-                    <p>____________________________</p>
+
+                <!-- RIGHT: SIGNATURE IMAGE AND DATE -->
+                <div class="signature-details">
+
+                    <!-- Pathologist signature -->
+                    <img
+                        src="images/pathologist-signature.png"
+                        alt="Pathologist Signature"
+                        class="signature-image"
+                        onerror="this.style.display='none'"
+                    >
+
+                    <div class="signature-date">
+                        Date: ${escapeHTML(signatureDate)}
+                    </div>
+
                 </div>
+
+                <img
+                    src="images/personal-seal.png"
+                    class="personal-seal"
+                    alt="DRlidetur seal"
+                >
 
             </footer>
+
 
             <div class="end-report">
                 END OF REPORT
@@ -300,31 +377,167 @@ function updateReportViewContent() {
     document.getElementById("reportPreview").innerHTML = reportHTML;
 }
 
+// =======open repert in new tab===========
+function openReportInNewTab(autoPrint = false) {
 
-function viewReport() {
+    // First generate the latest report
     updateReportViewContent();
 
-    const reportPanel = document.getElementById("reportViewPanel");
-    reportPanel.hidden = false;
-    reportPanel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
+    // Get the completed report HTML
+    const reportHTML =
+        document.getElementById("reportPreview").innerHTML;
+
+    // Generate filename from patient information
+    const patientName =
+        getPreviewValue("patientName") || "Unknown_Patient";
+
+    const age =
+        getPreviewValue("age") || "Unknown_Age";
+
+    const sex =
+        getPreviewValue("sex") || "Unknown_Sex";
+
+    const fileLabel = [
+        patientName,
+        age,
+        sex
+    ]
+        .join("_")
+        .replace(/[\\/:*?"<>|]+/g, "")
+        .replace(/\s+/g, "_")
+        .replace(/_+/g, "_")
+        .replace(/^_|_$/g, "");
+
+    const reportTitle = fileLabel;
+
+    // Open a new browser tab
+    const reportWindow = window.open("", "_blank");
+
+    if (!reportWindow) {
+        alert(
+            "The report tab was blocked. Please allow pop-ups for this application."
+        );
+        return;
+    }
+
+    // Print automatically only when requested
+    reportWindow.onload = function () {
+        if (autoPrint) {
+            reportWindow.print();
+        }
+    };
+
+    // Build the new report page
+    reportWindow.document.open();
+
+    reportWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport"
+                  content="width=device-width, initial-scale=1.0">
+
+            <title>${escapeHTML(reportTitle)}</title>
+
+            <base href="${window.location.href.replace(/"/g, "&quot;")}">
+
+            <link rel="stylesheet" href="css/styles.css">
+
+            <style>
+                body {
+                    margin: 0;
+                    padding: 20px;
+                    background: #e8e8ec;
+                }
+
+                .report-tab-toolbar {
+                    display: flex;
+                    justify-content: center;
+                    gap: 10px;
+                    padding: 15px;
+                    margin: 0 auto 20px;
+                    max-width: 900px;
+                    background: white;
+                    border-radius: 8px;
+                }
+
+                .report-tab-toolbar button {
+                    padding: 11px 18px;
+                }
+
+                @media print {
+                    body {
+                        padding: 0 !important;
+                        background: white !important;
+                    }
+
+                    .report-tab-toolbar {
+                        display: none !important;
+                    }
+                }
+            </style>
+        </head>
+
+        <body>
+
+            <div class="report-tab-toolbar">
+
+                <button class="primary-btn"
+                        onclick="printReportPDF()">
+                    Print
+                </button>
+
+                <button class="secondary-btn"
+                        onclick="downloadReportPDF()">
+                    Download PDF
+                </button>
+
+                <button class="secondary-btn"
+                        onclick="window.close()">
+                    Close
+                </button>
+
+            </div>
+
+            ${reportHTML}
+
+            <script>
+                function printReportPDF() {
+                    document.title = ${JSON.stringify(reportTitle)};
+                    window.print();
+                }
+
+                function downloadReportPDF() {
+                    document.title = ${JSON.stringify(reportTitle)};
+                    window.print();
+                }
+            <\/script>
+
+        </body>
+        </html>
+    `);
+
+        reportWindow.document.close();
 }
 
-function closeReportView() {
-    document.getElementById("reportViewPanel").hidden = true;
-}
 
-function printReport() {
-    updateReportViewContent();
-    document.getElementById("reportViewPanel").hidden = false;
-    window.print();
-}
+    // VIEW REPORT: OPEN IN A NEW TAB
+    function viewReport() {
+        openReportInNewTab(false);
+    }
 
 
+    // PRINT REPORT: OPEN NEW TAB AND PRINT
+    function printReport() {
+        openReportInNewTab(true);
+    }
 
-// 6. CLEAR ONE FIELD
+
+
+
+//  CLEAR ONE FIELD
 
 function clearField(id) {
     document.getElementById(id).value = "";
@@ -458,18 +671,35 @@ document.getElementById("microscopicDescription")
     .addEventListener("input", updatePreview);
 
 
+
+    // AUTOMATIC REPORT DATE
+
+function getTodayISODate() {
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+
+// Convert YYYY-MM-DD to DD/MM/YYYY
+
+function formatDateForDisplay(dateValue) {
+    if (!dateValue) {
+        dateValue = getTodayISODate();
+    }
+
+    const [year, month, day] = dateValue.split("-");
+
+    return `${day}/${month}/${year}`;
+}
+
 // 14. INITIALIZE THE PAGE
 // Report View stays closed until the user clicks View report.
 
 
 
-// ========================================
-// SYNOPTIC FORM: BREAST
-// CAP Breast Invasive Resection 4.4.0.0
-// ========================================
 
-
-
-
-
-// BREAST FORM HTML
