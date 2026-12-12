@@ -196,10 +196,15 @@ function createReportSection(title, content) {
     return `
         <section class="printed-section">
             <h3>${escapeHTML(title)}</h3>
-            <div class="printed-content">${escapeHTML(content ).replace(/\n/g, "<br>")}</div>
+
+            <div class="printed-content printed-section-content">
+                ${escapeHTML(content).replace(/\r?\n/g, "<br>")}
+            </div>
+
         </section>
     `;
 }
+
 
 
 function updateReportViewContent() {
@@ -245,7 +250,31 @@ function updateReportViewContent() {
         const specimen = getPreviewValue("specimenType");
         const gross = getPreviewValue("grossDescription");
         const diagnosis = getPreviewValue("finalDiagnosis");
-        const comments = getPreviewValue("comments");
+
+// Separate final diagnosis and comment for report formatting
+const diagnosisLines = diagnosis.split(/\r?\n/);
+
+const commentIndex = diagnosisLines.findIndex(line =>
+    /^\s*Comment\s*:/i.test(line)
+);
+
+const diagnosisText = commentIndex === -1
+    ? diagnosis
+    : diagnosisLines.slice(0, commentIndex).join("\n").trim();
+
+const commentText = commentIndex === -1
+    ? ""
+    : diagnosisLines.slice(commentIndex).join("\n").trim();
+
+const diagnosisHTML = `
+    ${escapeHTML(diagnosisText).replace(/\r?\n/g, "<br>")}
+    ${commentText
+        ? `<div class="diagnosis-comment">
+               ${escapeHTML(commentText).replace(/\r?\n/g, "<br>")}
+           </div>`
+        : ""}
+`;
+
         const signatureDate = formatDateForDisplay(
         getPreviewValue("reportDate") || getTodayISODate());
 
@@ -295,9 +324,20 @@ function updateReportViewContent() {
 
             </section>
 
+            
+            <section class="printed-diagnosis">
+
+                <h3>FINAL DIAGNOSIS</h3>
+
+                <div class="diagnosis-content">
+                    ${diagnosisHTML}
+                </div>
+
+            </section>
+
             ${createReportSection("CLINICAL INFORMATION", clinical)}
 
-            ${createReportSection("SPECIMEN / PROCEDURE", specimen)}
+            ${createReportSection("Pathology Report Type", specimen)}
 
             ${createReportSection("GROSS DESCRIPTION", gross)}
 
@@ -311,17 +351,8 @@ function updateReportViewContent() {
 
             </section>
 
-            <section class="printed-diagnosis">
+            
 
-                <h3>FINAL DIAGNOSIS</h3>
-
-                <div class="diagnosis-content">
-                    ${escapeHTML(diagnosis).replace(/\n/g, "<br>")}
-                </div>
-
-            </section>
-
-            ${comments ? createReportSection("COMMENTS", comments) : ""}
 
             <footer class="printed-footer">
 

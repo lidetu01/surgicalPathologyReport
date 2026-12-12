@@ -374,10 +374,6 @@ button:hover {
     margin-top: 18px;
     margin-bottom: 8px;
 }
-
-.synoptic-template-content {
-    margin-bottom: 12px;
-}
 /*  modified EDITABLE MICROSCOPIC AREA */
 
 
@@ -583,29 +579,13 @@ footer {
     overflow-wrap: anywhere;
 }
 
-.microscopic-print {
-    white-space: normal;
-}
+/*====microscopic-print====*/
 
-.microscopic-print p {
-    margin: 5px 0;
-}
 
-.microscopic-print .synoptic-heading {
-    display: block;
-    font-weight: bold;
-    text-decoration: underline;
-    margin-top: 14px;
-    margin-bottom: 7px;
-}
+
+
 
 /* FINAL DIAGNOSIS */
-
-.printed-diagnosis {
-    margin-top: 24px;
-    margin-bottom: 22px;
-    break-inside: avoid;
-}
 
 .diagnosis-content {
     font-weight: bold;
@@ -815,9 +795,7 @@ footer {
         word-wrap: break-word;
     }
 
-    .microscopic-print {
-        white-space: normal;
-    }
+   
 
     .printed-footer {
         display: grid !important;
@@ -832,4 +810,114 @@ footer {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
     }
+}
+
+/*========	Preserve line break of html=======*/
+
+
+/* ======Preserve line breaks in plain-text report sections======== */
+.printed-section-content {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================
+   MICROSCOPIC DESCRIPTION - REPORT VIEW/PRINT
+   ========================================= */
+
+.microscopic-print {
+    white-space: normal;
+    line-height: 1.5;
+}
+
+/* Microscopic paragraphs */
+.microscopic-print p {
+    margin: 5px 0;
+}
+
+/* Synoptic report heading */
+.microscopic-print .synoptic-heading {
+    display: block;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 14px;
+    margin-bottom: 7px;
+}
+
+/* Synoptic report content: preserve text formatting */
+.microscopic-print .synoptic-template-content {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* HTML bullet lists, if present */
+.microscopic-print ul {
+    margin: 5px 0 10px 25px;
+    padding-left: 15px;
+    list-style-type: disc;
+}
+
+.microscopic-print ol {
+    margin: 5px 0 10px 25px;
+    padding-left: 15px;
+    list-style-type: decimal;
+}
+
+.microscopic-print li {
+    margin-bottom: 4px;
+}
+
+/* Manual line breaks */
+.microscopic-print br {
+    display: block;
+}
+
+
+/* =====================================
+   PROMINENT FINAL DIAGNOSIS - REPORT
+   ===================================== */
+
+/* =====================================
+   FINAL DIAGNOSIS - REPORT
+   ===================================== */
+
+.printed-diagnosis {
+    margin: 12px 0 16px;
+    padding: 8px 12px;
+    border: 1.5px solid #402653;
+    border-left: 5px solid #402653;
+    background: #faf8fc;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    height: auto;
+}
+
+.printed-diagnosis h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #402653;
+    margin: 0 0 10px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #c9b9d4;
+    letter-spacing: 0.5px;
+}
+
+.printed-diagnosis .diagnosis-content {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+    color: #222;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+/* Comment within Final Diagnosis */
+.printed-diagnosis .diagnosis-comment {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #333;
 }
