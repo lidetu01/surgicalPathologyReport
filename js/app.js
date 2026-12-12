@@ -1,6 +1,8 @@
 // Shared application state and report-editor functions.
 
 const fieldIds = [
+    "institution",
+    "reportType",
     "patientName",
     "patientId",
     "age",
@@ -8,12 +10,10 @@ const fieldIds = [
     "specimenNumber",
     "reportDate",
     "requestingDoctor",
-    "institution",
     "clinicalInformation",
     "specimenType",
     "grossDescription",
     "finalDiagnosis",
-    "comments"
 ];
 
 function toggleSynopticMenu() {
@@ -62,7 +62,14 @@ function selectSynoptic() {
 // 2. GET THE VALUE OF A FIELD
 
 function getValue(id) {
-    return document.getElementById(id).value.trim();
+    const element = document.getElementById(id);
+
+    if (!element) {
+        console.warn("Field not found in HTML:", id);
+        return "";
+    }
+
+    return (element.value || "").trim();
 }
 
 
@@ -73,6 +80,14 @@ function generateReport() {
     const sections = [];
     sections.push("SURGICAL PATHOLOGY REPORT");
     sections.push("=".repeat(55));
+
+    sections.push(
+      getValue("institution")
+    );
+
+    sections.push(
+        (getValue("reportType") )
+    );
 
     sections.push(
         "Patient name: " + (getValue("patientName"))
@@ -102,14 +117,11 @@ function generateReport() {
         (getValue("requestingDoctor") )
     );
 
-    sections.push(
-        "Institution: " + (getValue("institution") )
-    );
 
     sections.push("\nCLINICAL INFORMATION");
     sections.push(getValue("clinicalInformation") );
 
-    sections.push("\nSPECIMEN");
+    sections.push("\nProcedure");
     sections.push(getValue("specimenType") );
 
     
@@ -128,10 +140,7 @@ sections.push(microscopicText );
     sections.push("\nFINAL DIAGNOSIS");
     sections.push(getValue("finalDiagnosis") );
 
-    if (getValue("comments")) {
-        sections.push("\nCOMMENTS");
-        sections.push(getValue("comments"));
-    }
+    
 
     return sections.join("\n");
 }
@@ -209,9 +218,11 @@ function createReportSection(title, content) {
 
 function updateReportViewContent() {
 
-
-        const institution =
-            getPreviewValue("institution");
+    const institution = getPreviewValue("institution");
+      const reportType = getPreviewValue("reportType").trim();
+      const reportTitleText = reportType
+            ? `${reportType.toUpperCase()} REPORT`
+            : "PATHOLOGY REPORT";
 
         const age = getPreviewValue("age");
         const sex = getPreviewValue("sex");
@@ -245,11 +256,12 @@ function updateReportViewContent() {
                 <span>${escapeHTML(value)}</span>
             </div>
         `).join("");
-
+        
+        const diagnosis = getPreviewValue("finalDiagnosis");
         const clinical = getPreviewValue("clinicalInformation");
         const specimen = getPreviewValue("specimenType");
         const gross = getPreviewValue("grossDescription");
-        const diagnosis = getPreviewValue("finalDiagnosis");
+        
 
 // Separate final diagnosis and comment for report formatting
 const diagnosisLines = diagnosis.split(/\r?\n/);
@@ -266,16 +278,14 @@ const commentText = commentIndex === -1
     ? ""
     : diagnosisLines.slice(commentIndex).join("\n").trim();
 
-const diagnosisHTML = `
-    ${escapeHTML(diagnosisText).replace(/\r?\n/g, "<br>")}
-    ${commentText
-        ? `<div class="diagnosis-comment">
-               ${escapeHTML(commentText).replace(/\r?\n/g, "<br>")}
-           </div>`
-        : ""}
-`;
+const diagnosisHTML =
+    escapeHTML(diagnosisText).replace(/\r?\n/g, "<br>") +
+    (commentText
+        ? `<div class="diagnosis-comment">${escapeHTML(commentText).replace(/\r?\n/g, "<br>")}</div>`
+        : "");
 
-        const signatureDate = formatDateForDisplay(
+
+const signatureDate = formatDateForDisplay(
         getPreviewValue("reportDate") || getTodayISODate());
 
 
@@ -301,13 +311,12 @@ const diagnosisHTML = `
 
                 <div class="printed-header-text">
 
-                    <h1>${escapeHTML(institution)}</h1>
-
-                    <h2>DEPARTMENT OF PATHOLOGY</h2>
+                    <h1>${escapeHTML(institution)}</h1>                   
 
                     <h2 class="report-title">
-                        SURGICAL PATHOLOGY REPORT
+                        ${escapeHTML(reportTitleText)}
                     </h2>
+
 
                 </div>
 
@@ -736,17 +745,18 @@ function showStatus(message) {
 
 fieldIds.forEach(function(id) {
 
-    document.getElementById(id).addEventListener(
-        "input",
-        updatePreview
-    );
+    const element = document.getElementById(id);
 
-    document.getElementById(id).addEventListener(
-        "change",
-        updatePreview
-    );
+    if (!element) {
+        console.warn("HTML element not found:", id);
+        return;
+    }
+
+    element.addEventListener("input", updatePreview);
+    element.addEventListener("change", updatePreview);
 
 });
+
 
 document.getElementById("microscopicDescription")
     .addEventListener("input", updatePreview);

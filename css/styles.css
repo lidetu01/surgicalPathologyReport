@@ -561,17 +561,27 @@ footer {
 /* REPORT SECTIONS */
 
 .printed-section {
-    margin-bottom: 19px;
+    margin-bottom: 10px;
     break-inside: auto;
 }
 
-.printed-section h3,
-.printed-diagnosis h3 {
-    font-size: 11pt;
+/* Keep report headings consistent */
+.printed-section h3 {
+    font-size: 12pt;
     border-bottom: 1px solid #777;
-    padding-bottom: 5px;
-    margin: 0 0 9px;
+    padding-bottom: 1px;
+    margin: 0 0 5px;
     letter-spacing: 0.3px;
+}
+
+/* Prevent important report content from splitting */
+.printed-field,
+.printed-diagnosis,
+.printed-footer,
+.microscopic-print p,
+.microscopic-print .synoptic-field {
+    break-inside: avoid;
+    page-break-inside: avoid;
 }
 
 .printed-content {
@@ -876,48 +886,55 @@ footer {
 }
 
 
-/* =====================================
-   PROMINENT FINAL DIAGNOSIS - REPORT
-   ===================================== */
 
-/* =====================================
+/* =========================================
    FINAL DIAGNOSIS - REPORT
-   ===================================== */
+   ========================================= */
 
+/* Diagnosis box */
 .printed-diagnosis {
-    margin: 12px 0 16px;
-    padding: 8px 12px;
-    border: 1.5px solid #402653;
-    border-left: 5px solid #402653;
+    margin: 10px 0;
+    padding: 8px 10px;
     background: #faf8fc;
+    border: none;
+    height: auto;
     break-inside: avoid;
     page-break-inside: avoid;
-    height: auto;
 }
 
+/* Diagnosis heading */
 .printed-diagnosis h3 {
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 13px;
+    font-weight: 900;
     color: #402653;
-    margin: 0 0 10px;
-    padding-bottom: 7px;
+    margin: 0 0 5px;
+    padding-bottom: 3px;
     border-bottom: 1px solid #c9b9d4;
     letter-spacing: 0.5px;
 }
 
+/* Main diagnosis */
 .printed-diagnosis .diagnosis-content {
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.35;
     color: #222;
     overflow-wrap: break-word;
-    white-space: pre-wrap;
+    white-space: normal;
 }
 
-/* Comment within Final Diagnosis */
+/* Comment */
 .printed-diagnosis .diagnosis-comment {
+    display: block;
+    margin: 3px 0 0;
+    padding: 0;
     font-size: 12px;
     font-weight: 400;
-    line-height: 1.5;
+    line-height: 1.35;
     color: #333;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
+

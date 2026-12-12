@@ -21,7 +21,27 @@
 <!-- LEFT: REPORT EDITOR -->
 <main class="editor-column">
 
-    <!-- PATIENT INFORMATION -->
+        <!--====Dynamic institution and report type=====-->
+
+            <div class="field">
+                <label for="institution">Institution / Hospital Name</label>
+                <input
+                    type="text"
+                    id="institution"
+                    placeholder="Enter institution name"
+                >
+            </div>
+
+        <div class="field">
+            <label for="reportType">Report Type</label>
+            <input
+                type="text"
+                id="reportType"
+                placeholder="e.g. Histopathology"
+                
+            >
+        </div>
+
     
 <!-- PATIENT INFORMATION -->
     <section class="panel">
@@ -78,6 +98,19 @@
         </div>
     </section>
 
+    <!--========= Dynamic report type =======-->
+
+        <div class="field">
+            <label for="reportType">Report Type</label>
+            <input
+                type="text"
+                id="reportType"
+                placeholder="e.g. Histopathology"
+                
+            >
+        </div>
+
+
 
     <!-- SPECIMEN INFORMATION -->
     <section class="panel">
@@ -90,7 +123,7 @@
         </div>
 
         <div class="field">
-            <label for="specimenType">Specimen / Procedure</label>
+            <label for="specimenType">Procedure</label>
             <input id="specimenType"
                 placeholder="e.g. Right breast, mastectomy">
         </div>
