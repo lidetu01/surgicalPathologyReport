@@ -1,0 +1,101 @@
+
+/* =========================================
+   APPLICATION LAYOUT
+   ========================================= */
+
+.container {
+    max-width: 1450px;
+    margin: 22px auto;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.section-heading {
+    color: var(--primary);
+    font-size: 17px;
+    margin: 0 0 16px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Patient Information: 3 columns x 2 rows */
+
+.patient-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 15px;
+}
+
+.patient-info-grid .field {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.patient-info-grid label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* Age and Sex side by side */
+
+.age-sex-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.patient-info-grid input,
+.patient-info-grid select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Responsive patient information layout */
+
+@media screen and (max-width: 700px) {
+    .patient-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 450px) {
+    .patient-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* General field layout */
+
+.field {
+    display: flex;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+/* General responsive layout */
+
+@media (max-width: 850px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}

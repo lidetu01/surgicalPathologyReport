@@ -1,0 +1,149 @@
+
+/* =========================================
+   PRINT AND PDF STYLING
+   MULTI-PAGE REPORT
+   ========================================= */
+
+@page {
+    size: A4;
+    margin: 0;
+}
+
+
+/* =========================================
+   SCREEN PREVIEW
+   ========================================= */
+
+@media screen {
+
+    .report-pages-container {
+        width: 100%;
+    }
+
+    .report-page {
+        margin: 0 auto 20px;
+    }
+
+}
+
+
+/* =========================================
+   PRINTING
+   ========================================= */
+
+@media print {
+
+    html,
+    body {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        color: #000 !important;
+        font-family: "Times New Roman", serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+
+    /* Hide the application interface */
+
+    body * {
+        visibility: hidden !important;
+    }
+
+
+    /* Show only the generated report */
+
+    #reportPreview,
+    #reportPreview * {
+        visibility: visible !important;
+    }
+
+
+    #reportPreview {
+        position: static !important;
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        overflow: visible !important;
+    }
+
+
+    .report-pages-container {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+
+    /* Each report page occupies one A4 sheet */
+
+    .report-page {
+        display: flex !important;
+        flex-direction: column !important;
+
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+
+        margin: 0 !important;
+        padding: 19mm 20mm !important;
+
+        box-sizing: border-box !important;
+
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+
+        overflow: hidden !important;
+
+        break-after: page;
+        page-break-after: always;
+    }
+
+
+    /* Do not add an extra blank page after the final page */
+
+    .report-page:last-child {
+        break-after: auto !important;
+        page-break-after: auto !important;
+    }
+
+
+    /* Page content and footer */
+
+    .report-page-content {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+    }
+
+    .report-page-footer {
+        flex-shrink: 0 !important;
+    }
+
+
+    /* Preserve important report elements */
+
+    .printed-header,
+    .printed-patient-info,
+    .printed-field,
+    .printed-footer {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+
+    /* Hide application controls */
+
+    .report-view-toolbar,
+    .button-row,
+    button,
+    .editor-column,
+    .status,
+    .small-note {
+        display: none !important;
+    }
+
+}

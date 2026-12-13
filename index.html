@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Surgical Pathology Report Editor</title>
 
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/main.css">
 </head>
 
 <body>
@@ -23,24 +23,32 @@
 
         <!--====Dynamic institution and report type=====-->
 
-            <div class="field">
-                <label for="institution">Institution / Hospital Name</label>
-                <input
-                    type="text"
-                    id="institution"
-                    placeholder="Enter institution name"
-                >
-            </div>
+        <div class="field">
+            <label for="institution">Institution</label>
+                <select id="institution" name="institution">
+                    <option value="" >Select institution name</option>
+                    <option value="ሮሃ የቆዳና አባላዘር እና የአእምሮ ስፔሻሊቲ ክሊኒክ">
+                        ሮሃ የቆዳና አባላዘር እና የአእምሮ ስፔሻሊቲ ክሊኒክ
+                    </option>
+                    <option value="hospital_2">XXX</option>
+                    <option value="hospital_3">YYYY</option>
+                    <option value="other">ZZZZ</option>
+                </select>
+        </div>
+
 
         <div class="field">
             <label for="reportType">Report Type</label>
-            <input
-                type="text"
-                id="reportType"
-                placeholder="e.g. Histopathology"
-                
-            >
+            <select id="reportType" name="reportType">
+                <option value="" disabled selected>Select report type</option>
+                <option value="Histopathology">Histopathology</option>
+                <option value="Cytopathology">Cytopathology</option>
+                <option value="Hematopathology">Hematopathology</option>
+                <option value="Immunohistochemistry">Immunohistochemistry (IHC)</option>
+                <option value="Special Stains">Special Stains</option>
+            </select>
         </div>
+
 
     
 <!-- PATIENT INFORMATION -->
@@ -82,7 +90,7 @@
 
             <!-- 5. Requesting Clinician / Institution -->
             <div class="field">
-                <label for="requestingDoctor">Requesting Clinician / Institution</label>
+                <label for="requestingDoctor">Requesting Clinician / Clinic</label>
                 <input
                     id="requestingDoctor"
                     placeholder="Doctor or hospital name"
@@ -98,17 +106,6 @@
         </div>
     </section>
 
-    <!--========= Dynamic report type =======-->
-
-        <div class="field">
-            <label for="reportType">Report Type</label>
-            <input
-                type="text"
-                id="reportType"
-                placeholder="e.g. Histopathology"
-                
-            >
-        </div>
 
 
 
@@ -275,12 +272,23 @@ Comment: Enter additional comments or recommendations here..."
     Surgical Pathology Report Editor – Frontend prototype
 </footer>
 
-<script defer src="js/app.js"></script>
-<script defer src="js/cytopath.js"></script>
+<!-- Synoptic modules -->
 <script defer src="js/synoptic/synoptic-common.js"></script>
 <script defer src="js/synoptic/organs/breast.js"></script>
 <script defer src="js/synoptic/organs/colon-rectum.js"></script>
 <script defer src="js/synoptic/organs/thyroid.js"></script>
+
+<!-- Report modules -->
+<script defer src="js/report/report-generator.js"></script>
+<script defer src="js/report/report-preview.js"></script>
+<script defer src="js/report/report-print.js"></script>
+
+<!-- Utility modules -->
+<script defer src="js/utilities/draft-manager.js"></script>
+
+<!-- Application modules -->
+<script defer src="js/cytopath.js"></script>
+<script defer src="js/app.js"></script>
 
 </body>
 </html>

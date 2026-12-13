@@ -1,0 +1,38 @@
+
+:root {
+    --primary: #402653;
+    --secondary: #6b5080;
+    --light: #f4f0f7;
+    --border: #d9d2df;
+    --text: #29252e;
+    --muted: #706a75;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f4f6;
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+}
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 18px 25px;
+}
+
+header h1 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+header p {
+    margin: 0;
+    opacity: 0.85;
+}

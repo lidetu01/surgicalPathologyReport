@@ -1,0 +1,55 @@
+
+/* =========================================
+   FINAL DIAGNOSIS - GENERATED REPORT
+   ========================================= */
+
+/* Diagnosis container */
+
+.printed-diagnosis {
+    margin: 10px 0;
+    padding: 8px 10px;
+    background: #faf8fc;
+    border: none;
+    height: auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* Diagnosis heading */
+
+.printed-diagnosis h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #402653;
+    margin: 0 0 5px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #c9b9d4;
+    letter-spacing: 0.5px;
+}
+
+/* Main diagnosis */
+
+.printed-diagnosis .diagnosis-content {
+    margin: 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #222;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+/* Comment */
+
+.printed-diagnosis .diagnosis-comment {
+    display: block;
+    margin: 3px 0 0;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.35;
+    color: #333;
+    white-space: normal;
+    overflow-wrap: break-word;
+}

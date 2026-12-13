@@ -1,0 +1,48 @@
+
+/* =========================================
+   GENERAL PRINTED REPORT SECTIONS
+   ========================================= */
+
+/* Report sections */
+
+.printed-section {
+    margin-bottom: 10px;
+    break-inside: auto;
+}
+
+/* Report section headings */
+
+.printed-section h3 {
+    font-size: 12pt;
+    border-bottom: 0px solid #777;
+    padding-bottom: 1px;
+    margin: 0 0 5px;
+    letter-spacing: 0.3px;
+}
+
+/* Prevent important content from splitting */
+
+.printed-field,
+.printed-diagnosis,
+.printed-footer,
+.microscopic-print p,
+.microscopic-print .synoptic-field {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+/* General printed content */
+
+.printed-content {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+/* Preserve formatting of plain-text report sections */
+
+.printed-section-content {
+    white-space: normal;
+    overflow-wrap: break-word;
+    margin: 0;
+    padding: 0;
+}

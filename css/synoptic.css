@@ -1,0 +1,162 @@
+
+/* =========================================
+   SYNOPTIC REPORT INTERFACE
+   ========================================= */
+
+.synoptic-box {
+    background: #faf8fc;
+    border: 1px dashed #a994b9;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.synoptic-box p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Synoptic form container */
+
+.synoptic-form-container {
+    margin-top: 15px;
+    padding: 18px;
+    background: #faf8fc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.synoptic-form-container[hidden] {
+    display: none;
+}
+
+.synoptic-form-container h3 {
+    color: var(--primary);
+    margin-top: 0;
+}
+
+/* Synoptic groups */
+
+.synoptic-group {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.synoptic-group h4 {
+    color: var(--primary);
+    margin: 0 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--border);
+}
+
+.synoptic-field {
+    margin-bottom: 13px;
+}
+
+.synoptic-field label {
+    font-weight: 600;
+}
+
+.synoptic-field small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.synoptic-field input,
+.synoptic-field select,
+.synoptic-field textarea {
+    margin-top: 5px;
+}
+
+.synoptic-form-container input[type="checkbox"],
+.synoptic-form-container input[type="radio"] {
+    width: auto;
+    margin-right: 6px;
+}
+
+.synoptic-option {
+    display: block;
+    font-weight: normal;
+    margin: 7px 0;
+}
+
+.protocol-version {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* Microscopic section header */
+
+.microscopic-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.microscopic-header .section-heading {
+    flex: 1;
+    margin-bottom: 12px;
+}
+
+.synoptic-button {
+    margin-bottom: 12px;
+    white-space: nowrap;
+}
+
+/* Organ selection menu */
+
+.synoptic-menu {
+    background: #faf8fc;
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    max-width: 400px;
+}
+
+.synoptic-menu[hidden] {
+    display: none;
+}
+
+/* Editable microscopic area */
+
+.microscopic-editor {
+    width: 100%;
+    min-height: 230px;
+    border: 1px solid #c9c3ce;
+    border-radius: 5px;
+    padding: 14px;
+    background: white;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.microscopic-editor:focus {
+    outline: 2px solid #c6afd7;
+    border-color: var(--secondary);
+}
+
+.microscopic-editor:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+    pointer-events: none;
+}
+
+/* Synoptic heading inside editor */
+
+.synoptic-heading {
+    display: block;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}

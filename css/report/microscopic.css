@@ -1,0 +1,72 @@
+
+/* =========================================
+   MICROSCOPIC DESCRIPTION - REPORT VIEW/PRINT
+   ========================================= */
+
+/* Microscopic description container */
+
+.microscopic-print {
+    white-space: normal;
+    line-height: 1.5;
+}
+
+/* Microscopic paragraphs */
+
+.microscopic-print p {
+    margin: 5px 0;
+}
+
+/* Synoptic report heading */
+
+.microscopic-print .synoptic-heading {
+    display: block;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-top: 14px;
+    margin-bottom: 7px;
+}
+
+/* Synoptic report content */
+
+.microscopic-print .synoptic-template-content {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+/* HTML bullet lists, if present */
+
+.microscopic-print ul {
+    margin: 5px 0 10px 25px;
+    padding-left: 15px;
+    list-style-type: disc;
+}
+
+.microscopic-print ol {
+    margin: 5px 0 10px 25px;
+    padding-left: 15px;
+    list-style-type: decimal;
+}
+
+.microscopic-print li {
+    margin-bottom: 4px;
+}
+
+/* Manual line breaks */
+
+.microscopic-print br {
+    display: block;
+}
+
+/* Synoptic heading inside paginated content */
+
+.report-content-block .synoptic-heading {
+    display: block;
+    margin-bottom: 7px;
+}
+
+.report-content-block .synoptic-template-content {
+    display: block;
+    white-space: pre-wrap;
+}

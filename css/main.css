@@ -1,0 +1,42 @@
+
+/* =========================================
+   PATHOLOGY REPORTING SYSTEM
+   MAIN STYLESHEET
+   ========================================= */
+
+/* 1. BASE */
+
+@import url("./base.css");
+
+/* 2. APPLICATION LAYOUT */
+
+@import url("./layout.css");
+
+/* 3. FORM COMPONENTS */
+
+@import url("./forms.css");
+
+/* 4. BUTTONS */
+
+@import url("./buttons.css");
+
+/* 5. SYNOPTIC REPORT */
+
+@import url("./synoptic.css");
+
+/* 6. GENERATED REPORT */
+
+@import url("./report/report-layout.css");
+@import url("./report/report-sections.css");
+@import url("./report/microscopic.css");
+@import url("./report/diagnosis.css");
+@import url("./report/report-footer.css");
+
+/* 7. PRINT */
+
+@import url("./report/print.css");
+
+/* 8. SERVICE MODULES */
+
+@import url("./modules/cytopath.css");
+@import url("./modules/hematopath.css");

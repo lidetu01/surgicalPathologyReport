@@ -1,0 +1,338 @@
+
+/* =========================================
+   GENERATED REPORT LAYOUT
+   ========================================= */
+
+/* Report preview area */
+
+.report-view-panel[hidden] {
+    display: none !important;
+}
+
+.preview {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 28px;
+    min-height: 400px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+    font-family: "Times New Roman", serif;
+    font-size: 14px;
+}
+
+.report-view-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.small-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.status {
+    color: #27633b;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Application footer */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 15px;
+}
+
+/* Report view background */
+
+.report-view-panel {
+    background: #e8e8ec;
+}
+
+#reportPreview {
+    background: #e8e8ec;
+    padding: 20px;
+    overflow-x: auto;
+    white-space: normal;
+}
+
+/* A4 report page */
+
+.a4-report {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 19mm 20mm;
+    margin: 0 auto;
+    background: #ffffff;
+    color: #222;
+    box-sizing: border-box;
+    font-family: "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+/* Printed hospital header */
+
+.printed-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333;
+}
+
+.hospital-logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.printed-header-text {
+    flex: 1;
+    text-align: center;
+}
+
+.printed-header h1 {
+    font-size: 17pt;
+    margin: 0 0 5px;
+    color: #222;
+    text-transform: uppercase;
+}
+
+.printed-header h2 {
+    font-size: 12pt;
+    margin: 4px 0;
+}
+
+/* Report title */
+
+.printed-divider {
+    display: none;
+}
+
+.printed-divider {
+    border-top: 2px solid #333;
+    margin: 14px 0;
+}
+
+.report-title {
+    font-size: 15pt !important;
+    margin-top: 15px !important;
+}
+
+/* Patient information */
+
+.printed-patient-info {
+    margin-bottom: 22px;
+}
+
+.printed-patient-info > h3 {
+    font-size: 11pt;
+    margin-bottom: 9px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 5px;
+}
+
+.printed-patient-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid #777;
+}
+
+.printed-field {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.printed-field strong {
+    display: block;
+    font-size: 9pt;
+    margin-bottom: 3px;
+}
+
+.printed-field span {
+    display: block;
+}
+
+/* Responsive report preview */
+
+@media screen and (max-width: 850px) {
+    #reportPreview {
+        padding: 10px;
+    }
+
+    .a4-report {
+        width: 100%;
+        min-width: 650px;
+        min-height: auto;
+        padding: 25px;
+    }
+}
+
+
+/* =========================================
+   MULTI-PAGE REPORT STRUCTURE
+   ========================================= */
+
+/* Individual A4 report page */
+.report-page {
+    width: 210mm;
+    height: 297mm;
+    padding: 19mm 20mm;
+    margin: 0 auto 20px;
+    background: #ffffff;
+    color: #222;
+    box-sizing: border-box;
+    font-family: "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+/* Main content area of each page */
+.report-page-content {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Footer area of each page */
+.report-page-footer {
+    flex-shrink: 0;
+    margin-top: 12px;
+}
+
+/* Page number */
+.report-page-number {
+    text-align: right;
+    font-size: 9pt;
+    margin-top: 8px;
+}
+
+/* End of report marker */
+.report-end-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 10pt;
+    text-align: center;
+}
+
+.report-end-marker::before,
+.report-end-marker::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #333;
+}
+
+/* Screen preview on smaller devices */
+@media screen and (max-width: 850px) {
+    .report-page {
+        width: 100%;
+        height: auto;
+        min-height: 297mm;
+        padding: 25px;
+        overflow: visible;
+    }
+}
+
+/* Actual printing */
+@media print {
+    .report-page {
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .report-page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+}
+
+
+
+/* =========================================
+   PAGE NUMBER AND CONTINUATION NOTICE
+   ========================================= */
+
+.report-page-bottom {
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.continued-notice {
+    text-align: center;
+    font-size: 10pt;
+    font-style: italic;
+    margin-bottom: 8px;
+}
+
+.report-page-number {
+    text-align: right;
+    font-size: 9pt;
+    margin-top: 5px;
+}
+
+.report-end-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 8px 0;
+    font-size: 10pt;
+    font-weight: bold;
+    text-align: center;
+}
+
+.report-end-marker::before,
+.report-end-marker::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #333;
+}
+
+
+
+/* =========================================
+   REPORT CONTENT BLOCKS
+   ========================================= */
+
+.report-content-block {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.report-content-block > :first-child {
+    margin-top: 0;
+}
