@@ -14,8 +14,14 @@ function openReportInNewTab(autoPrint = false) {
         document.getElementById("reportPreview").innerHTML;
 
 
-    // Generate filename from patient information
+    // Generate filename from patient information,institution, Report Date
 
+    const institution =
+    getPreviewValue("institution") || "Unknown_Institution";
+
+    const institutionFirstWord =
+     institution.trim().split(/\s+/)[0];
+    
     const patientName =
         getPreviewValue("patientName") || "Unknown_Patient";
 
@@ -25,19 +31,23 @@ function openReportInNewTab(autoPrint = false) {
     const sex =
         getPreviewValue("sex") || "Unknown_Sex";
 
+    const reportDate =
+       getPreviewValue("reportDate") || getTodayISODate();
+
 
     const fileLabel = [
+        `[${institutionFirstWord}]`,
         patientName,
         age,
-        sex
+        sex,
+        reportDate
     ]
         .join("_")
         .replace(/[\\/:*?"<>|]+/g, "")
         .replace(/\s+/g, "_")
         .replace(/_+/g, "_")
         .replace(/^_|_$/g, "");
-
-
+        
     const reportTitle = fileLabel;
 
 
@@ -149,7 +159,9 @@ function openReportInNewTab(autoPrint = false) {
             </div>
 
 
-            ${reportHTML}
+            <div id="reportPreview">
+                ${reportHTML}
+            </div>
 
 
             <script>
@@ -180,12 +192,12 @@ function openReportInNewTab(autoPrint = false) {
 
 
                     const reportElement =
-                        document.querySelector(".a4-report");
+                                document.querySelector(".report-pages-container");
 
 
                     if (!reportElement) {
 
-                        alert("A4 report element not found.");
+                        alert("Report pages container not found.");
 
                         return;
                     }

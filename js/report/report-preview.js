@@ -115,7 +115,7 @@ function createReportFooter(isFirstPage, signatureDate) {
             <img
                 src="images/personal-seal.png"
                 class="personal-seal"
-                alt="Dr Lidetu seal"
+                alt=""
             >
 
         </div>
@@ -709,14 +709,8 @@ function updateReportViewContent() {
         .filter(value => value !== "")
         .join(" / ");
 
-    const clinician = getPreviewValue("requestingDoctor");
-
-    const clinicianInstitution = [
-        clinician,
-        institution
-    ]
-        .filter(value => value !== "")
-        .join(" / ");
+    const clinicianInstitution =
+    getPreviewValue("requestingDoctor");
 
 
     const patientFields = [
