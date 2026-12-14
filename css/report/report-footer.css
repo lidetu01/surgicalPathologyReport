@@ -104,17 +104,16 @@
 
 /* RESPONSIVE PREVIEW */
 
+/* Maintain report footer layout on mobile screens */
 @media screen and (max-width: 600px) {
     .printed-footer {
-        grid-template-columns: 1fr;
-        gap: 15px;
+        grid-template-columns: 1fr 0.8fr 1fr;
+        gap: 12px;
     }
 
-    .seal-container {
-        order: 2;
-    }
-
+    .pathologist-details,
+    .seal-container,
     .signature-details {
-        order: 3;
+        min-width: 0;
     }
 }
