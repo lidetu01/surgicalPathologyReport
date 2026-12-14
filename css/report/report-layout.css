@@ -248,13 +248,23 @@ footer {
 }
 
 /* Screen preview on smaller devices */
+/* Screen preview on smaller devices */
 @media screen and (max-width: 850px) {
+    .report-pages-container {
+        width: max-content;
+        min-width: 210mm;
+    }
+
     .report-page {
-        width: 100%;
-        height: auto;
+        width: 210mm;
+        height: 297mm;
         min-height: 297mm;
-        padding: 25px;
-        overflow: visible;
+        padding: 19mm 20mm;
+        overflow: hidden;
+    }
+
+    #reportPreview {
+        overflow-x: auto;
     }
 }
 
