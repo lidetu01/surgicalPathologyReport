@@ -8,7 +8,7 @@
 .printed-diagnosis {
     margin: 10px 0;
     padding: 8px 10px;
-    background: #faf8fc;
+    background: white;
     border: none;
     height: auto;
     break-inside: avoid;
@@ -18,12 +18,12 @@
 /* Diagnosis heading */
 
 .printed-diagnosis h3 {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 800;
-    color: #402653;
+    color: var(--primary-light);
     margin: 0 0 5px;
     padding-bottom: 3px;
-    border-bottom: 1px solid #c9b9d4;
+    border-bottom: 0px solid #c9b9d4;
     letter-spacing: 0.5px;
 }
 
@@ -34,8 +34,9 @@
     padding: 0;
     font-size: 16px;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.;
     color: #222;
+    background: #faf8fc;
     overflow-wrap: break-word;
     white-space: normal;
 }

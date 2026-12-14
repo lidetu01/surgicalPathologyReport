@@ -28,6 +28,7 @@
 .reponsible-pathologist {
     font-weight: bold;
     margin: 0 0 5px;
+    color: var(--secondary-color);
 }
 
 .pathologist-name,

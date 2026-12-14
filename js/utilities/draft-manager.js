@@ -86,3 +86,55 @@ async function copyReport() {
         );
     }
 }
+
+
+// CLEAR THE ENTIRE REPORT WHILE PRESERVING INSTITUTION AND REPORT TYPE
+
+function clearAll() {
+
+    const confirmed = confirm(
+        "Are you sure you want to clear all report fields?"
+    );
+
+    if (!confirmed) return;
+
+    // Clear all fields except these two
+    const preserveFields = ["institution", "reportType"];
+
+    fieldIds.forEach(function(id) {
+
+        if (preserveFields.includes(id)) {
+            return;
+        }
+
+        const field = document.getElementById(id);
+
+        if (field) {
+            field.value = "";
+        }
+    });
+
+    // Explicitly preserve the two selected values
+    // Save the selected institution and report type
+const institution = document.getElementById("institution");
+const reportType = document.getElementById("reportType");
+
+const institutionValue = institution.value;
+const reportTypeValue = reportType.value;
+
+    // Clear microscopic description
+    document.getElementById("microscopicDescription").innerHTML = "";
+
+    document.getElementById("synopticFormContainer").hidden = true;
+    document.getElementById("synopticMenu").hidden = true;
+
+    activeSynopticOrgan = "";
+
+    // Restore the selected institution and report type
+institution.value = institutionValue;
+reportType.value = reportTypeValue;
+
+updatePreview();
+
+showStatus("All report fields cleared.");
+}

@@ -6,7 +6,7 @@
 /* Report sections */
 
 .printed-section {
-    margin-bottom: 10px;
+    margin-bottom: 5px;
     break-inside: auto;
 }
 
@@ -14,9 +14,10 @@
 
 .printed-section h3 {
     font-size: 12pt;
+    color: var(--secondary-color);
     border-bottom: 0px solid #777;
-    padding-bottom: 1px;
-    margin: 0 0 5px;
+    padding-bottom: 0px;
+    margin: 0 0 0px;
     letter-spacing: 0.3px;
 }
 
@@ -34,7 +35,7 @@
 /* General printed content */
 
 .printed-content {
-    line-height: 1.55;
+    line-height: 1.5;
     overflow-wrap: anywhere;
 }
 

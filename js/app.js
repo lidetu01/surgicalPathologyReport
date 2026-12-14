@@ -88,44 +88,7 @@ function updatePreview() {
 
 
 
-//  CLEAR ONE FIELD
 
-function clearField(id) {
-    document.getElementById(id).value = "";
-    updatePreview();
-    showStatus("Section cleared.");
-}
-
-
-
-
-
-
-
-
-
-// . CLEAR THE ENTIRE REPORT
-
-function clearAll() {
-
-    const confirmed = confirm(
-        "Are you sure you want to clear all report fields?"
-    );
-
-    if (!confirmed) return;
-
-    fieldIds.forEach(function(id) {
-        document.getElementById(id).value = "";
-    });
-
-    document.getElementById("microscopicDescription").innerHTML = "";
-    document.getElementById("synopticFormContainer").hidden = true;
-    document.getElementById("synopticMenu").hidden = true;
-    activeSynopticOrgan = "";
-
-    updatePreview();
-    showStatus("All report fields cleared.");
-}
 
 // 12. DISPLAY STATUS MESSAGES
 

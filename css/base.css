@@ -1,12 +1,28 @@
 
 :root {
-    --primary: #402653;
-    --secondary: #6b5080;
+      /* Primary colors */
+      --primary: #402653;
+      --primary-light: #5b3b72;
+/* Secondary colors */
+    --secondary-color: #3f7b6c;
+    --secondary-dark: #2d5b50;
+
     --light: #f4f0f7;
     --border: #d9d2df;
     --text: #29252e;
     --muted: #706a75;
     --white: #ffffff;
+    
+    /* Background colors */
+    --page-background: #f1eaf5;
+    --report-background: #ffffff;
+
+    /* Text colors */
+    --text-color: #25222a;
+    --muted-color: #666666;
+
+    /* Borders */
+    --border-color: #cccccc;
 }
 
 * {

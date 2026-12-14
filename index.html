@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surgical Pathology Report Editor</title>
+<title> Pathology Report </title>
 
 <link rel="stylesheet" href="css/main.css">
 </head>
@@ -12,8 +12,8 @@
 <body>
 
 <header>
-    <h1>Surgical Pathology Report Editor</h1>
-    <p>Frontend prototype | Histopathology reporting workspace</p>
+    <h1> Pathology Report </h1>
+    <p></p>
 </header>
 
 <div class="container">
@@ -26,9 +26,9 @@
         <div class="field">
             <label for="institution">Institution</label>
                 <select id="institution" name="institution">
-                    <option value="" >Select institution name</option>
+                    <option value="" disabled selected>Select institution name</option>
                     <option value="ሮሃ የቆዳና አባላዘር እና የአእምሮ ስፔሻሊቲ ክሊኒክ">
-                        ሮሃ የቆዳና አባላዘር እና የአእምሮ ስፔሻሊቲ ክሊኒክ
+                        ሮሃ የቆዳና አባላዘር እና አእምሮ ስፔሻሊቲ ክሊኒክ
                     </option>
                     <option value="hospital_2">XXX</option>
                     <option value="hospital_3">YYYY</option>
@@ -233,12 +233,18 @@ Comment: Enter additional comments or recommendations here..."
                 Load saved draft
             </button>
 
+            <button type="button" class="secondary-btn" onclick="viewReport()">
+                View report
+            </button>
+
             <button type="button" class="secondary-btn" onclick="copyReport()">
                 Copy complete report
             </button>
-
-            <button type="button" class="secondary-btn" onclick="viewReport()">
-                View report
+            
+            <button type="button"
+                    class="danger-btn"
+                    onclick="clearAll()">
+                Clear Form
             </button>
 
             
@@ -269,7 +275,7 @@ Comment: Enter additional comments or recommendations here..."
 </div>
 
 <footer>
-    Surgical Pathology Report Editor – Frontend prototype
+     Pathology Report 
 </footer>
 
 <!-- Synoptic modules -->

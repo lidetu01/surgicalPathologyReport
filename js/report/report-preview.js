@@ -100,7 +100,7 @@ function createReportFooter(isFirstPage, signatureDate) {
             </p>
 
             <span class="pathologist-name">
-                <b>Dr. Lidetu Temeche, MD</b>
+                Dr. Lidetu Temeche, MD
             </span>
 
             <span class="pathologist-title">
@@ -116,6 +116,7 @@ function createReportFooter(isFirstPage, signatureDate) {
                 src="images/personal-seal.png"
                 class="personal-seal"
                 alt=""
+                onerror="this.style.display='none'"
             >
 
         </div>
@@ -125,7 +126,7 @@ function createReportFooter(isFirstPage, signatureDate) {
 
             ${isFirstPage ? `
                 <img
-                    src="images/pathologist-signature.png"
+                    src="../../images/pathologist-signature.jpg"
                     alt="Pathologist Signature"
                     class="signature-image"
                     onerror="this.style.display='none'"
@@ -647,7 +648,9 @@ function createReportBodyElements(
 
         <section class="printed-section">
 
-            <h3>Microscopic Description</h3>
+            <h3 class="microscopic-report-heading">
+                Microscopic Description
+            </h3>
 
             <div class="printed-content microscopic-print">
                 ${microscopicHTML || "Not entered"}

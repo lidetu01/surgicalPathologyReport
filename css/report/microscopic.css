@@ -70,3 +70,7 @@
     display: block;
     white-space: pre-wrap;
 }
+
+.microscopic-report-heading {
+    color: var(--secondary-color);;
+}
