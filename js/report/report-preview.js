@@ -269,12 +269,35 @@ function hasAvailablePageSpace(pageContent, element) {
     measurementArea.style.top = "0";
     measurementArea.style.visibility = "hidden";
 
+    // visible  diagnosis code
+    measurementArea.style.width = "210mm";
+
     measurementArea.appendChild(testPage);
 
     // Temporarily attach it to the document
     document.body.appendChild(measurementArea);
 
-    // Check whether the content fits
+    // diagnostic code code to minimize epty page on first page
+    console.log("PAGE HEIGHT:", testPage.clientHeight);
+    console.log("CONTENT HEIGHT:", testContent.clientHeight);
+    console.log("CONTENT USED:", testContent.scrollHeight);
+    console.log(
+            "FOOTER HEIGHT:",
+            testPage.querySelector(".report-page-footer").offsetHeight
+        );
+
+        console.log(
+            "PAGE CONTENT BOTTOM:",
+            testContent.getBoundingClientRect().bottom
+        );
+
+        console.log(
+            "FOOTER TOP:",
+            testPage.querySelector(".report-page-footer")
+                .getBoundingClientRect().top
+        );
+
+    // Check whether the content fits (not diagnostic code)
     const fits =
         testContent.scrollHeight <= testContent.clientHeight;
 
