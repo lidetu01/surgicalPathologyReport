@@ -117,5 +117,53 @@ document.getElementById("microscopicDescription")
     .addEventListener("input", updatePreview);
 
 
+    // Paste plain text into Microscopic Description
+document.getElementById("microscopicDescription")
+    .addEventListener("paste", function(event) {
+
+        event.preventDefault();
+
+        const text = event.clipboardData
+            .getData("text/plain");
+
+        const selection = window.getSelection();
+
+        if (!selection.rangeCount) return;
+
+        const range = selection.getRangeAt(0);
+
+        range.deleteContents();
+
+        const lines = text.split(/\r?\n/);
+        const fragment = document.createDocumentFragment();
+
+        lines.forEach(function(line, index) {
+
+            if (index > 0) {
+                fragment.appendChild(
+                    document.createElement("br")
+                );
+            }
+
+            fragment.appendChild(
+                document.createTextNode(line)
+            );
+
+        });
+
+        const lastNode = fragment.lastChild;
+
+        range.insertNode(fragment);
+
+        if (lastNode) {
+            range.setStartAfter(lastNode);
+            range.collapse(true);
+
+            selection.removeAllRanges();
+            selection.addRange(range);
+        }
+
+        updatePreview();
+    });
 
 
