@@ -372,6 +372,8 @@ function splitContentIntoBlocks(element) {
                     const lineElement =
                         document.createElement("div");
 
+                    lineElement.className = "synoptic-template-content";
+
                     lineElement.textContent = line;
 
                     block.appendChild(lineElement);
