@@ -39,16 +39,34 @@ function getTodayISODate() {
 }
 
 
-// Convert YYYY-MM-DD to DD/MM/YYYY
+
+
+// Convert Gregorian date to Ethiopian DD/MM/YYYY
 
 function formatDateForDisplay(dateValue) {
+
     if (!dateValue) {
         dateValue = getTodayISODate();
     }
 
-    const [year, month, day] = dateValue.split("-");
+    const [year, month, day] = dateValue.split("-").map(Number);
 
-    return `${day}/${month}/${year}`;
+    const date = new Date(year, month - 1, day);
+
+    const parts = new Intl.DateTimeFormat(
+        "en-US-u-ca-ethiopic-nu-latn",
+        {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }
+    ).formatToParts(date);
+
+    const dayET = parts.find(p => p.type === "day").value;
+    const monthET = parts.find(p => p.type === "month").value;
+    const yearET = parts.find(p => p.type === "year").value;
+
+    return `${dayET}/${monthET}/${yearET}`;
 }
 
 
@@ -747,7 +765,7 @@ function updateReportViewContent() {
         ["Medical Registration No.", getPreviewValue("patientId")],
         ["Specimen ID / Accession No.", getPreviewValue("specimenNumber")],
         ["Requesting Clinician / Institution", clinicianInstitution],
-        ["Report Date", getPreviewValue("reportDate")]
+        ["Report Date", getPreviewValue("reportDateDisplay")]
     ];
 
 

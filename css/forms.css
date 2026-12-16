@@ -74,3 +74,78 @@ textarea {
 textarea.large {
     min-height: 160px;
 }
+
+/* =========================================
+   ETHIOPIAN CALENDAR PICKER
+   ========================================= */
+
+#ethiopianCalendar {
+    position: absolute;
+    z-index: 1000;
+    width: 290px;
+    padding: 12px;
+    margin-top: 4px;
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    color: #25222a;
+}
+
+#ethiopianCalendar[hidden] {
+    display: none;
+}
+
+.ethiopian-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.ethiopian-calendar-header button {
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.ethiopian-calendar-title {
+    font-weight: bold;
+    text-align: center;
+}
+
+.ethiopian-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.ethiopian-calendar-grid button {
+    padding: 8px 2px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.ethiopian-calendar-grid button:hover {
+    background: #f1eaf5;
+}
+
+.ethiopian-calendar-grid button.selected {
+    background: #5b3b72;
+    color: white;
+}
+/* Highlight today's Ethiopian date */
+.ethiopian-calendar-grid button.today {
+    outline: 2px solid #3f7b6c;
+    outline-offset: -2px;
+    font-weight: bold;
+}
+
+.ethiopian-calendar-weekday {
+    font-weight: bold;
+    font-size: 12px;
+    padding: 5px 0;
+}

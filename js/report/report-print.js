@@ -32,7 +32,9 @@ function openReportInNewTab(autoPrint = false) {
         getPreviewValue("sex") || "Unknown_Sex";
 
     const reportDate =
-       getPreviewValue("reportDate") || getTodayISODate();
+        getPreviewValue("reportDateDisplay") ||
+        getPreviewValue("reportDate") ||
+        getTodayISODate();
 
 
     const fileLabel = [
@@ -177,77 +179,13 @@ function openReportInNewTab(autoPrint = false) {
                 }
 
 
-                // DOWNLOAD PDF DIRECTLY
+                // DOWNLOAD PDF AS SELECTABLE TEXT
 
-                async function downloadReportPDF() {
+                function downloadReportPDF() {
 
-                    if (typeof html2pdf === "undefined") {
+                    document.title = ${JSON.stringify(reportTitle)};
 
-                        alert(
-                            "PDF library could not load. Check your internet connection."
-                        );
-
-                        return;
-                    }
-
-
-                    const reportElement =
-                                document.querySelector(".report-pages-container");
-
-
-                    if (!reportElement) {
-
-                        alert("Report pages container not found.");
-
-                        return;
-                    }
-
-
-                    try {
-
-                        await html2pdf()
-
-                            .set({
-
-                                filename: ${JSON.stringify(reportTitle + ".pdf")},
-
-                                margin: 0,
-
-                                image: {
-                                    type: "jpeg",
-                                    quality: 0.98
-                                },
-
-                                html2canvas: {
-                                    scale: 2,
-                                    useCORS: true,
-                                    backgroundColor: "#ffffff"
-                                },
-
-                                jsPDF: {
-                                    unit: "mm",
-                                    format: "a4",
-                                    orientation: "portrait"
-                                },
-
-                                pagebreak: {
-                                    mode: ["css", "legacy"]
-                                }
-
-                            })
-
-                            .from(reportElement)
-
-                            .save();
-
-
-                    } catch (error) {
-
-                        console.error("PDF generation error:", error);
-
-                        alert("PDF generation failed. Please try again.");
-
-                    }
+                    window.print();
 
                 }
 

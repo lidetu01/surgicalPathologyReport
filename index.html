@@ -27,10 +27,12 @@
             <label for="institution">Institution</label>
                 <select id="institution" name="institution">
                     <option value="" disabled selected>Select institution name</option>
-                    <option value="ሮሃ የቆዳና አባላዘር እና የአእምሮ ስፔሻሊቲ ክሊኒክ">
+                    <option value="ሮሃ የቆዳና አባላዘር እና አእምሮ ስፔሻሊቲ ክሊኒክ">
                         ሮሃ የቆዳና አባላዘር እና አእምሮ ስፔሻሊቲ ክሊኒክ
                     </option>
-                    <option value="hospital_2">XXX</option>
+                    <option value="ደብረ ብርሃን ዩኒቨርሲቲ | ሐኪም ግዛው ሆስፒታል">
+                        ደብረ ብርሃን ዩኒቨርሲቲ | ሐኪም ግዛው ሆስፒታል
+                    </option>
                     <option value="hospital_3">YYYY</option>
                     <option value="other">ZZZZ</option>
                 </select>
@@ -99,10 +101,27 @@
 
             <!-- 6. Report Date -->
             <div class="field">
-                <label for="reportDate">Report Date</label>
-                <input id="reportDate" type="date">
-            </div>
+                <label for="reportDateDisplay">
+                    Report Date 
+                </label>
 
+                <input
+                    id="reportDateDisplay"
+                    type="text"
+                    placeholder="DD/MM/YYYY"
+                    readonly
+                    autocomplete="off"
+                >
+
+                <!-- Internal Gregorian date used by PRS -->
+                <input
+                    id="reportDate"
+                    type="hidden"
+                >
+
+                <!-- Ethiopian calendar popup -->
+                <div id="ethiopianCalendar" hidden></div>
+            </div>
         </div>
     </section>
 
@@ -291,6 +310,7 @@ Comment: Enter additional comments or recommendations here..."
 
 <!-- Utility modules -->
 <script defer src="js/utilities/draft-manager.js"></script>
+<script defer src="js/utilities/ethiopian-calendar.js"></script>
 
 <!-- Application modules -->
 <script defer src="js/cytopath.js"></script>
