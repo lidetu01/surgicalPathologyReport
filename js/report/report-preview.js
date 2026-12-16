@@ -581,12 +581,26 @@ function createFirstPageHeader(
 
     header.className = "first-page-header";
 
+     // Dynamic logo selection
+    
+        let hospitalLogo = "";
+        if (institution === "ሮሃ የቆዳና አባላዘር እና አእምሮ ስፔሻሊቲ ክሊኒክ") {
+            hospitalLogo = "images/roha-hospital.png";
+        }
+        else if (institution === "ደብረ ብርሃን ዩኒቨርሲቲ | ሐኪም ግዛው ሆስፒታል") {
+            hospitalLogo = "images/DBU-hospital.png";
+        }
+
     header.innerHTML = `
+
+
 
         <header class="printed-header">
 
+           
+
             <img
-                src="images/hospital-logo.png"
+                src="${hospitalLogo}"
                 alt="Hospital Logo"
                 class="hospital-logo"
                 onerror="this.style.display='none'"
@@ -596,14 +610,21 @@ function createFirstPageHeader(
 
                 <h1>${escapeHTML(institution)}</h1>
 
-                <h2 class="report-title">
-                    ${escapeHTML(reportTitleText)}
+                <h2 class="department-title">
+                    ${institution === "ደብረ ብርሃን ዩኒቨርሲቲ | ሐኪም ግዛው ሆስፒታል"
+                        ? "ፓቶሎጂ ዲፓርትመንት"
+                        : "ፓቶሎጂ ምርመራ"}
                 </h2>
+
+                <h3 class="report-title">
+                    ${escapeHTML(reportTitleText)}
+                </h3>
 
             </div>
 
         </header>
 
+        <hr class="printed-divider" >
 
         <section class="printed-patient-info">
 

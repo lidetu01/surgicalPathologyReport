@@ -86,40 +86,54 @@ footer {
 .printed-header {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
+    justify-content: flex-start;
+    gap: 6px;
     text-align: center;
-    margin-bottom: 24px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #333;
-    background-color: #faf8fc;
-    border:1px solid var(--border-color);
-    
+    margin-bottom: 1px;
+    padding-bottom: 1px;
+    padding-left: 2px;
+    border-bottom: 0px solid #333;
+    background-color: #fff;
+    border: 2px solid var(--border-color);
 }
 
 .hospital-logo {
-    width: 85px;
-    height: 85px;
-    object-fit: contain;
+    width: 15%;
+    height: 100%;
+    object-fit:cover;
+    object-position: left center;
     flex-shrink: 0;
+    display: block;
+    border-right: 2px solid #222;
+    
 }
 
 .printed-header-text {
-    flex: 1;
-    text-align: center;
+   width: 85%; 
+   flex: 1;
+   text-align:center;
+   border-left: 0px solid black;
 }
 
 .printed-header h1 {
     font-size: 17pt;
-    margin: 0 0 5px;
+    margin: 0;
     color: var(--primary);
     text-transform: uppercase;
 }
 
-.printed-header h2 {
-    font-size: 12pt;
-    margin: 4px 0;
+
+.printed-header-text .department-title {
+    font-size: 14pt;
+    margin: 2px 0;
     color:var(--secondary-color);
+}
+
+.printed-header-text .report-title {
+    margin: 2px 0 0;
+    font-size: 12pt;
+    color: #000;
+    font-weight: bold;
 }
 
 /* Report title */
@@ -131,11 +145,6 @@ footer {
 .printed-divider {
     border-top: 2px solid #333;
     margin: 14px 0;
-}
-
-.report-title {
-    font-size: 15pt !important;
-    margin-top: 15px !important;
 }
 
 /* Patient information */
@@ -326,7 +335,7 @@ footer {
     margin: 8px 0;
     font-size: 13pt;
     font-weight: 700;
-    color: var(--primary);;
+    color: var(--secondary-color);;
     text-align: center;
 }
 
