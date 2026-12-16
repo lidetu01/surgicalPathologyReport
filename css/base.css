@@ -52,3 +52,16 @@ header p {
     margin: 0;
     opacity: 0.85;
 }
+
+/*======font=======*/
+@font-face {
+    font-family: "Noto Ethiopic";
+    src: url("../fonts/NotoSansEthiopic-Regular.ttf") format("truetype");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Noto Ethiopic";
+    src: url("../fonts/NotoSansEthiopic-Bold.ttf") format("truetype");
+    font-weight: 700;
+}

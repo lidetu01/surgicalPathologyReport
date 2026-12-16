@@ -761,8 +761,8 @@ function updateReportViewContent() {
     const reportType = getPreviewValue("reportType").trim();
 
     const reportTitleText = reportType
-        ? `${reportType.toUpperCase()} REPORT`
-        : "PATHOLOGY REPORT";
+    ? `${reportType.toLowerCase().replace(/\b\w/g, char => char.toUpperCase())} Report`
+    : "Pathology Report";
 
 
     // =========================================

@@ -32,9 +32,11 @@ function openReportInNewTab(autoPrint = false) {
         getPreviewValue("sex") || "Unknown_Sex";
 
     const reportDate =
+    (
         getPreviewValue("reportDateDisplay") ||
         getPreviewValue("reportDate") ||
-        getTodayISODate();
+        getTodayISODate()
+    ).replace(/\//g, "-");
 
 
     const fileLabel = [
