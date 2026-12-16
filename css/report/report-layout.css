@@ -362,3 +362,11 @@ footer {
 .report-content-block > :first-child {
     margin-top: 0;
 }
+
+
+/*=====amharic font====*/
+.amharic-text {
+    font-family: "Noto Ethiopic", sans-serif;
+    font-size: 12pt;
+    line-height: 1.7;
+}
