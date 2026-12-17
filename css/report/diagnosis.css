@@ -20,7 +20,7 @@
 .printed-diagnosis h3 {
     font-size: 16px;
     font-weight: 800;
-    color: var(--primary);
+    color: var(--secondary-color);
     margin: 0 0 5px;
     padding-bottom: 3px;
     border-bottom: 0px solid #c9b9d4;
