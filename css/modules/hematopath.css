@@ -1,0 +1,327 @@
+
+
+
+/* =================================
+   HEMATOPATHOLOGY TEMPLATE STYLING
+================================= */
+
+/* Template selection menu */
+
+.hema-menu {
+    margin: 12px 0;
+    padding: 15px;
+    border: 1px solid #b8a7c5;
+    border-radius: 6px;
+    background: #f8f5fa;
+}
+
+.hema-menu h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hema-menu label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.hema-menu input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.hema-menu .button-row {
+    margin-top: 14px;
+}
+
+/* Hema button */
+
+.hema-button {
+    white-space: nowrap;
+}
+
+/* Main template blocks */
+
+.hema-template-block {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+/* Peripheral morphology heading */
+
+.hema-heading {
+    font-weight: 700;
+    text-decoration: underline;
+    margin-bottom: 10px;
+}
+
+/* Bone marrow aspiration heading */
+
+.hema-marrow-heading {
+    text-align: center;
+    font-weight: 700;
+    text-decoration: underline;
+    margin: 20px 0 15px;
+}
+
+/* Inline rows: label and editable text on same line */
+
+.hema-inline-row {
+    display: block;
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+.hema-inline-row strong {
+    font-weight: 700;
+}
+
+/* Editable descriptions */
+
+.hema-inline-entry {
+    display: inline;
+    min-width: 100px;
+    outline: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 0 2px;
+    border-bottom: 1px dotted #777;
+}
+
+.hema-inline-entry:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+    pointer-events: none;
+}
+
+/* Differential count: single continuous line */
+
+.hema-differential-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    row-gap: 3px;
+    margin: 6px 0;
+    line-height: 1.8;
+}
+
+.hema-differential-row > strong {
+    font-weight: 700;
+}
+
+/* Individual differential labels and percentages */
+
+.hema-diff-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.hema-percentage {
+    display: inline-block;
+    min-width: 55px;
+    font-weight: 400;
+    outline: none;
+    border-bottom: 1px dotted #777;
+    padding: 0 3px;
+}
+
+/* Editable field focus */
+
+.hema-inline-entry:focus,
+.hema-percentage:focus {
+    background: #f1eaf5;
+}
+
+/* =================================
+   COMPACT HEMATOPATHOLOGY TEMPLATE
+================================= */
+
+
+/* =========================================
+   FINAL HEMATOPATHOLOGY TEMPLATE STYLING
+========================================= */
+
+/* Template selection menu */
+
+.hema-menu {
+    margin: 12px 0;
+    padding: 15px;
+    border: 1px solid #b8a7c5;
+    border-radius: 6px;
+    background: #f8f5fa;
+}
+
+.hema-menu h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hema-menu label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.hema-menu input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.hema-menu .button-row {
+    margin-top: 14px;
+}
+
+/* Hema button */
+
+.hema-button {
+    white-space: nowrap;
+}
+
+/* =========================================
+   COMMON TEMPLATE CONTAINER
+========================================= */
+
+#microscopicDescription .hema-template-block {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 8px 0 !important;
+    padding: 0 !important;
+    line-height: 1.4 !important;
+}
+
+/* =========================================
+   TEMPLATE HEADINGS
+========================================= */
+
+#microscopicDescription .hema-heading,
+#microscopicDescription .hema-marrow-heading {
+    font-weight: 700;
+    text-decoration: underline;
+    line-height: 1.4;
+    margin: 6px 0 10px !important;
+}
+
+#microscopicDescription .hema-heading {
+    text-align: left;
+}
+
+#microscopicDescription .hema-marrow-heading {
+    text-align: center;
+    margin: 6px 0 12px !important;
+}
+
+/* =========================================
+   INLINE DESCRIPTION ROWS
+========================================= */
+
+#microscopicDescription .hema-inline-row {
+    display: block !important;
+    margin: 5px 0 !important;
+    padding: 0 !important;
+    line-height: 1.4 !important;
+}
+
+#microscopicDescription .hema-inline-row strong {
+    display: inline;
+    font-weight: 700;
+}
+
+#microscopicDescription .hema-inline-entry {
+    display: inline;
+    min-width: 100px;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 2px;
+    outline: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    border-bottom: 1px dotted #777;
+}
+
+/* =========================================
+   DIFFERENTIAL COUNT
+========================================= */
+
+#microscopicDescription .hema-differential-row {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-start;
+    column-gap: 12px;
+    row-gap: 3px;
+    margin: 5px 0 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+}
+
+#microscopicDescription .hema-differential-row > strong {
+    font-weight: 700;
+}
+
+#microscopicDescription .hema-diff-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+#microscopicDescription .hema-percentage {
+    display: inline-block;
+    min-width: 55px;
+    font-weight: 400;
+    outline: none;
+    border-bottom: 1px dotted #777;
+    padding: 0 3px;
+}
+
+/* =========================================
+   PLACEHOLDERS DURING DATA ENTRY
+========================================= */
+
+#microscopicDescription .hema-inline-entry:empty::before,
+#microscopicDescription .hema-percentage:empty::before {
+    content: attr(data-placeholder);
+    color: #999;
+    pointer-events: none;
+}
+
+/* Hide placeholder when field receives focus */
+
+#microscopicDescription .hema-inline-entry:focus::before,
+#microscopicDescription .hema-percentage:focus::before {
+    content: none !important;
+}
+
+/* Hide placeholder automatically once text is entered */
+
+#microscopicDescription .hema-inline-entry:not(:empty)::before,
+#microscopicDescription .hema-percentage:not(:empty)::before {
+    content: none !important;
+}
+
+/* Focus appearance */
+
+#microscopicDescription .hema-inline-entry:focus,
+#microscopicDescription .hema-percentage:focus {
+    background: #f1eaf5;
+}
+
+/* =========================================
+   HEMATOPATHOLOGY BUTTON ALIGNMENT
+========================================= */
+
+.microscopic-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+

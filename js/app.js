@@ -59,6 +59,8 @@ function selectSynoptic() {
 }
 
 
+
+
 // 2. GET THE VALUE OF A FIELD
 
 function getValue(id) {

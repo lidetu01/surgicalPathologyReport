@@ -161,17 +161,28 @@
     </section>
 
 
-<!-- MICROSCOPIC DESCRIPTION + OPTIONAL SYNOPTIC REPORT -->
+<!-- MICROSCOPIC DESCRIPTION + OPTIONAL SYNOPTIC REPORT & hema-->
+
 <section class="panel">
 
     <div class="microscopic-header">
         <h2 id="" class="section-heading">4. Microscopic Description</h2>
 
-        <button type="button"
-                class="primary-btn synoptic-button"
-                onclick="toggleSynopticMenu()">
-            + Synoptic Report
-        </button>
+        <div class="microscopic-actions"></div>
+            <button type="button"
+                    class="primary-btn hema-button"
+                    onclick="toggleHemaMenu()">
+                + Hema Template
+            </button>
+
+            <button type="button"
+                    class="primary-btn synoptic-button"
+                    onclick="toggleSynopticMenu()">
+                + Synoptic Report
+            </button>
+
+        </div>
+
     </div>
 
     <!-- ORGAN SELECTION MENU -->
@@ -204,6 +215,44 @@
         </button>
     </div>
 </div>
+
+
+            
+<!-- HEMATOPATHOLOGY TEMPLATE MENU -->
+
+            <div id="hemaMenu" class="hema-menu" hidden>
+
+                <h3>Select Hematopathology Template</h3>
+
+                <label for="bloodSmearCheck" >
+                    Peripheral Blood Smear
+                </label>
+                    <input type="checkbox" id="bloodSmearCheck">
+                    
+                
+
+                <label>
+                    <input type="checkbox" id="boneMarrowCheck">
+                    Bone Marrow Aspiration
+                </label>
+
+                <div class="button-row">
+
+                    <button type="button"
+                            class="primary-btn"
+                            onclick="insertHemaTemplate()">
+                        Insert into Microscopic Description
+                    </button>
+
+                    <button type="button"
+                            class="secondary-btn"
+                            onclick="closeHemaMenu()">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </div>
 
 
     <!-- SINGLE EDITABLE MICROSCOPIC AREA -->
@@ -316,6 +365,7 @@ Comment: Enter additional comments or recommendations here..."
 
 <!-- Application modules -->
 <script defer src="js/cytopath.js"></script>
+<script src="js/modules/hematopathology.js"></script>
 <script defer src="js/app.js"></script>
 
 </body>

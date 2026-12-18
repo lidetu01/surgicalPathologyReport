@@ -370,3 +370,30 @@ footer {
     font-size: 12pt;
     line-height: 1.7;
 }
+
+
+/*--====== hema template=====*/
+
+/* HEMATOPATHOLOGY: FINAL REPORT */
+
+.hema-inline-entry::before,
+.hema-percentage::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Hide empty fields in the final report */
+
+.hema-inline-entry:empty,
+.hema-percentage:empty {
+    display: none !important;
+}
+
+/* Remove editing appearance */
+
+.hema-inline-entry,
+.hema-percentage {
+    background: transparent !important;
+    outline: none !important;
+    border-bottom: none !important;
+}
