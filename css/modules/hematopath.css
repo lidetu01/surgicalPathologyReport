@@ -456,3 +456,9 @@
 #bonehemacheckbox{
     display: inline-block;
 }
+
+
+/*======= hema menu hidden======*/
+.hema-menu[hidden] {
+    display: none !important;
+}
