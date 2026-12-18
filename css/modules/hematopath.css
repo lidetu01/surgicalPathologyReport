@@ -21,11 +21,24 @@
     font-weight: 600;
 }
 
-.hema-menu label {
-    display: block;
+.hema-menu .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin: 8px 0;
+}
+
+.hema-menu label {
+    display: inline-block; /* Overrides the old display: block */
+    margin: 0;
     cursor: pointer;
 }
+
+.hema-menu input[type="checkbox"] {
+    width: auto; /* Prevents global input widths from breaking the line */
+    margin: 0;
+}
+
 
 .hema-menu input[type="checkbox"] {
     margin-right: 8px;
@@ -160,6 +173,7 @@
     margin: 0 0 12px;
     font-size: 15px;
     font-weight: 600;
+    
 }
 
 .hema-menu label {
@@ -325,3 +339,120 @@
     gap: 8px;
 }
 
+
+/* Keep hematopathology entered descriptions normal weight */
+
+#microscopicDescription .hema-inline-entry {
+    font-weight: 400 !important;
+}
+
+#microscopicDescription .hema-percentage {
+    font-weight: 400 !important;
+}
+
+
+/* =========================================
+   HEMATOPATHOLOGY - REPORT VIEW/PRINT
+========================================= */
+
+/* Template container */
+
+.microscopic-print .hema-template-block,
+.report-content-block .hema-template-block {
+    display: block;
+    margin: 5px 0;
+    padding: 0;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Template headings */
+
+.microscopic-print .hema-heading,
+.report-content-block .hema-heading,
+.microscopic-print .hema-marrow-heading,
+.report-content-block .hema-marrow-heading {
+    display: block;
+    font-weight: 700;
+    text-decoration: underline;
+    margin: 5px 0 8px;
+}
+
+.microscopic-print .hema-marrow-heading,
+.report-content-block .hema-marrow-heading {
+    text-align: center;
+}
+
+/* Labels and descriptions */
+
+.microscopic-print .hema-inline-row,
+.report-content-block .hema-inline-row {
+    display: block;
+    margin: 4px 0;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.microscopic-print .hema-inline-row strong,
+.report-content-block .hema-inline-row strong {
+    font-weight: 700;
+}
+
+/* Entered descriptions must remain normal weight */
+
+.microscopic-print .hema-inline-entry,
+.report-content-block .hema-inline-entry {
+    font-weight: 400 !important;
+    background: transparent;
+    border-bottom: none;
+}
+
+/* Differential counts */
+
+.microscopic-print .hema-differential-row,
+.report-content-block .hema-differential-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: 3px;
+    margin: 4px 0;
+    line-height: 1.5;
+}
+
+.microscopic-print .hema-differential-row > strong,
+.report-content-block .hema-differential-row > strong {
+    font-weight: 700;
+}
+
+.microscopic-print .hema-diff-item,
+.report-content-block .hema-diff-item {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.microscopic-print .hema-percentage,
+.report-content-block .hema-percentage {
+    font-weight: 400 !important;
+    border: none;
+    min-width: 0;
+}
+
+/* Never show editing placeholders in reports */
+
+.microscopic-print .hema-inline-entry::before,
+.microscopic-print .hema-percentage::before,
+.report-content-block .hema-inline-entry::before,
+.report-content-block .hema-percentage::before {
+    content: none !important;
+    display: none !important;
+}
+
+/*======hemacheckbx========*/
+#bloodhemacheckbox,
+#bonehemacheckbox{
+    display: inline-block;
+}

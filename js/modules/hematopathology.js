@@ -64,31 +64,32 @@ function createBloodSmearTemplate() {
                 <span class="hema-diff-item">
                     Neutrophils:
                     <span class="hema-percentage"
-                        contenteditable="true">___ %</span>
+                        contenteditable="true"> %,</span>
                 </span>
 
                 <span class="hema-diff-item">
                     Lymphocytes:
                     <span class="hema-percentage"
-                        contenteditable="true">___ %</span>
+                        contenteditable="true"> %,</span>
                 </span>
 
                 <span class="hema-diff-item">
                     Monocytes:
                     <span class="hema-percentage"
-                        contenteditable="true">___ %</span>
+                        contenteditable="true"> %,</span>
                 </span>
 
                 <span class="hema-diff-item">
                     Eosinophils:
                     <span class="hema-percentage"
-                        contenteditable="true">___ %</span>
+                        contenteditable="true"> %,</span>
                 </span>
 
                 <span class="hema-diff-item">
                     Basophils:
                     <span class="hema-percentage"
-                        contenteditable="true">___ %</span>
+                        contenteditable="true"> %</span>
+                        
                 </span>
 
             </div>
