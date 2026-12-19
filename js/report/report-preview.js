@@ -731,7 +731,7 @@ function createReportBodyElements(
     elements.push(
         createReportContentElement(
             createReportSection(
-                "Procedure",
+                "Procedure/Path Test",
                 specimen
             )
         )
@@ -825,9 +825,9 @@ function updateReportViewContent() {
     const patientFields = [
         ["Patient Name", getPreviewValue("patientName")],
         ["Age / Sex", ageSex],
-        ["Medical Registration No.", getPreviewValue("patientId")],
-        ["Specimen ID / Accession No.", getPreviewValue("specimenNumber")],
-        ["Requesting Clinician / Institution", clinicianInstitution],
+        ["MRN:", getPreviewValue("patientId")],
+        ["Specimen ID/Accession No.", getPreviewValue("specimenNumber")],
+        ["Requesting Clinician/Institution", clinicianInstitution],
         ["Report Date", getPreviewValue("reportDateDisplay")]
     ];
 

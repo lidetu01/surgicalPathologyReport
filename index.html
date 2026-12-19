@@ -82,19 +82,19 @@
 
             <!-- 3. Specimen Number -->
             <div class="field">
-                <label for="specimenNumber">Specimen ID / Accession No.</label>
+                <label for="specimenNumber">Specimen ID/Accession No.</label>
                 <input id="specimenNumber" placeholder="e.g. SP-2026-001">
             </div>
 
             <!-- 4. Medical Registration Number -->
             <div class="field">
-                <label for="patientId">Medical Registration No.</label>
+                <label for="patientId">MRN:</label>
                 <input id="patientId" placeholder="Patient ID">
             </div>
 
             <!-- 5. Requesting Clinician / Institution -->
             <div class="field">
-                <label for="requestingDoctor">Requesting Clinician / Clinic</label>
+                <label for="requestingDoctor">Requesting Clinician/Clinic</label>
                 <input
                     id="requestingDoctor"
                     placeholder="Doctor or hospital name"
@@ -140,11 +140,31 @@
                 placeholder="Relevant clinical history, imaging, laboratory findings, and clinical impression..."></textarea>
         </div>
 
+
         <div class="field">
-            <label for="specimenType">Procedure</label>
-            <input id="specimenType"
-                placeholder="e.g. Right breast, mastectomy">
+            <label for="specimenType">Procedure/Path Test</label>
+
+            <input
+                id="specimenType"
+                list="procedureOptions"
+                placeholder="Select or type a procedure..."
+                autocomplete="off"
+            >
+
+            <datalist id="procedureOptions">
+
+                <option value="Fine needle aspiration cytology">
+                <option value="Body fluid cytology">
+                <option value="Peripheral blood morphology">
+                <option value="Incisional biopsy">
+                <option value="Excisional biopsy">               
+                <option value="Peripheral blood smear and bone marrow aspiration morphology">
+                <option value="Bone marrow aspiration morphology">
+                <option value="Immunohistochemistry">
+
+            </datalist>
         </div>
+
     </section>
 
     <!-- GROSS DESCRIPTION -->
@@ -168,7 +188,7 @@
     <div class="microscopic-header">
         <h2 id="" class="section-heading">4. Microscopic Description</h2>
 
-        <div class="microscopic-actions"></div>
+        <div class="microscopic-actions">
             <button type="button"
                     class="primary-btn hema-button"
                     onclick="toggleHemaMenu()">
