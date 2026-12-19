@@ -467,3 +467,15 @@
 .hema-menu[hidden] {
     display: none !important;
 }
+
+/* =========================================
+   HEMATOPATHOLOGY REPORT PREVIEW TEXT
+   ========================================= */
+
+.report-content-block .hema-report-text {
+    display: inline;
+    font-weight: 400 !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
