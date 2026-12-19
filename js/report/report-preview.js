@@ -427,6 +427,48 @@ function splitContentIntoBlocks(element) {
 
                 return;
             }
+            
+
+// ==========================================
+// HEMATOPATHOLOGY TEMPLATE HANDLING
+// ==========================================
+
+        if (
+            node.nodeType === Node.ELEMENT_NODE &&
+            node.classList.contains("hema-template-block")
+        ) {
+
+            const hemaRows = Array.from(node.children);
+
+            hemaRows.forEach(function(row, index) {
+
+                const block =
+                    createReportContentElement("");
+
+                // Keep Microscopic Description heading
+                // with the first hematopathology row.
+                if (firstBlock && index === 0 && sectionHeading) {
+
+                    block.appendChild(
+                        sectionHeading.cloneNode(true)
+                    );
+
+                }
+
+                // Keep each hematopathology row as
+                // an independent pagination block.
+                block.appendChild(
+                    row.cloneNode(true)
+                );
+
+                blocks.push(block);
+
+                firstBlock = false;
+
+            });
+
+            return;
+        }
 
             // Preserve other microscopic content
             const block =
