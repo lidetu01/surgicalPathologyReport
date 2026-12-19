@@ -429,119 +429,46 @@ function splitContentIntoBlocks(element) {
             }
             
 
-
 // ==========================================
 // HEMATOPATHOLOGY TEMPLATE HANDLING
 // ==========================================
 
-if (
-    node.nodeType === Node.ELEMENT_NODE &&
-    node.classList.contains("hema-template-block")
-) {
-
-    const hemaRows = Array.from(node.children);
-
-    hemaRows.forEach(function(row, index) {
-
-        const block =
-            createReportContentElement("");
-
-        // Keep Microscopic Description heading
-        // with the first hematopathology row.
-        if (firstBlock && index === 0 && sectionHeading) {
-
-            block.appendChild(
-                sectionHeading.cloneNode(true)
-            );
-
-        }
-
-        // Preserve non-row headings.
         if (
-            row.classList.contains("hema-heading") ||
-            row.classList.contains("hema-marrow-heading")
+            node.nodeType === Node.ELEMENT_NODE &&
+            node.classList.contains("hema-template-block")
         ) {
 
-            block.appendChild(row.cloneNode(true));
+            const hemaRows = Array.from(node.children);
 
-        } else {
+            hemaRows.forEach(function(row, index) {
 
-            const label = row.querySelector("strong");
+                const block =
+                    createReportContentElement("");
 
-            // Create a normal-weight description container.
-            const description =
-                document.createElement("span");
+                // Keep Microscopic Description heading
+                // with the first hematopathology row.
+                if (firstBlock && index === 0 && sectionHeading) {
 
-            description.className = "hema-report-text";
-
-            // Collect editable content and text outside it.
-            row.childNodes.forEach(function(child) {
-
-                if (
-                    child.nodeType === Node.TEXT_NODE
-                ) {
-
-                    description.appendChild(
-                        document.createTextNode(child.textContent)
-                    );
-
-                } else if (
-                    child.nodeType === Node.ELEMENT_NODE &&
-                    child.classList.contains("hema-inline-entry")
-                ) {
-
-                    description.appendChild(
-                        document.createTextNode(
-                            child.innerText || child.textContent
-                        )
-                    );
-
-                } else if (
-                    child.nodeType === Node.ELEMENT_NODE &&
-                    !child.matches("strong")
-                ) {
-
-                    description.appendChild(
-                        child.cloneNode(true)
+                    block.appendChild(
+                        sectionHeading.cloneNode(true)
                     );
 
                 }
 
+                // Keep each hematopathology row as
+                // an independent pagination block.
+                block.appendChild(
+                    row.cloneNode(true)
+                );
+
+                blocks.push(block);
+
+                firstBlock = false;
+
             });
 
-            // Reconstruct the report row.
-            const reportRow =
-                document.createElement("div");
-
-            reportRow.className = "hema-inline-row";
-
-            if (label) {
-
-                reportRow.appendChild(
-                    label.cloneNode(true)
-                );
-
-                reportRow.appendChild(
-                    document.createTextNode(" ")
-                );
-
-            }
-
-            reportRow.appendChild(description);
-
-            block.appendChild(reportRow);
-
+            return;
         }
-
-        blocks.push(block);
-
-        firstBlock = false;
-
-    });
-
-    return;
-}
-
 
             // Preserve other microscopic content
             const block =
