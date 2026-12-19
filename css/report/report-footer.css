@@ -10,8 +10,8 @@
     grid-template-columns: 1fr 0.8fr 1fr;
     align-items: center;
     gap: 12px;
-    margin-top: 20px;
-    padding-top: 12px;
+    margin-top: 1px;
+    padding-top: 5px;
     border-top: 1px solid #999;
     break-inside: avoid;
     page-break-inside: avoid;
