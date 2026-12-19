@@ -94,13 +94,13 @@
 
 .hema-inline-entry {
     display: inline;
-    min-width: 100px;
-    outline: none;
+    font-weight: 400 !important;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    padding: 0 2px;
-    border-bottom: 1px dotted #777;
-    font-weight: 400 !important;
+    word-break: normal;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: 100%;
 }
 
 .hema-inline-entry:empty::before {
@@ -399,13 +399,17 @@
     font-weight: 700;
 }
 
-/* Entered descriptions must remain normal weight */
+/* Preserve entered content in report view */
 
 .microscopic-print .hema-inline-entry,
 .report-content-block .hema-inline-entry {
+    display: inline;
     font-weight: 400 !important;
-    background: transparent;
-    border-bottom: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
 }
 
 /* Differential counts */
